@@ -1,0 +1,11 @@
+{
+  "versao": 1,
+  "combos": [
+    {"id":"cofre_rotacao","nome":"Segredo protegido","prevencao":"cofre","defesa":"rotacao","bonus_reducao":6,"explicacao":"Preparar o cofre facilita a rotação e fortalece a defesa."},
+    {"id":"validacao_filtro","nome":"Entrada protegida","prevencao":"validacao","defesa":"filtro","bonus_reducao":6,"explicacao":"Planejar validação fortalece o filtro de entrada."},
+    {"id":"identidade_mfa","nome":"Identidade protegida","prevencao":"mfa_projeto","defesa":"mfa_defesa","bonus_reducao":6,"explicacao":"Identidade planejada fortalece a verificação adicional."},
+    {"id":"escala_limites","nome":"Escala resiliente","prevencao":"limite_projeto","defesa":"limite_defesa","bonus_reducao":6,"explicacao":"Capacidade planejada fortalece o controle de tráfego."},
+    {"id":"continuidade_isolamento","nome":"Continuidade protegida","prevencao":"backup","defesa":"isolamento","bonus_reducao":6,"explicacao":"Planejamento de recuperação fortalece a contenção."},
+    {"id":"cofre_telemetria","nome":"Segredos observáveis","prevencao":"cofre","defesa":"telemetria","bonus_reducao":3,"explicacao":"Telemetria combinada com o cofre identifica a exposição mais cedo."}
+  ]
+}

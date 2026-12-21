@@ -1,0 +1,15 @@
+[
+  {"id":"cofre","nome":"Cofre de segredos","tipo":"prevencao","custo":2,"alvo":"segredos","o_que_faz":"Planeja armazenamento e controle de acesso para segredos.","por_que_importa":"Reduz a exposição de credenciais em projetos e sistemas."},
+  {"id":"validacao","nome":"Validação desde a origem","tipo":"prevencao","custo":2,"alvo":"entrada","o_que_faz":"Planeja validação de dados recebidos pelo sistema.","por_que_importa":"Ajuda a impedir que entradas maliciosas causem danos."},
+  {"id":"identidade","nome":"Identidade segura","tipo":"prevencao","custo":2,"alvo":"acesso","o_que_faz":"Planeja autenticação forte e controle de acesso.","por_que_importa":"Dificulta o uso indevido de contas e privilégios."},
+  {"id":"arquitetura","nome":"Arquitetura resiliente","tipo":"prevencao","custo":2,"alvo":"escala","o_que_faz":"Planeja capacidade e isolamento de componentes.","por_que_importa":"Ajuda o serviço a resistir a falhas e picos de acesso."},
+  {"id":"rotacao","nome":"Rotação preparada","tipo":"defesa","custo":2,"alvo":"segredos","combo":"cofre","o_que_faz":"Troca uma credencial exposta e reduz o impacto do ataque.","por_que_importa":"Um cofre facilita identificar e substituir segredos."},
+  {"id":"filtro","nome":"Filtro de entrada","tipo":"defesa","custo":2,"alvo":"entrada","combo":"validacao","o_que_faz":"Filtra requisições suspeitas neste turno.","por_que_importa":"Funciona melhor quando as regras de entrada foram planejadas."},
+  {"id":"bloqueio","nome":"Bloqueio de acesso","tipo":"defesa","custo":2,"alvo":"acesso","combo":"identidade","o_que_faz":"Bloqueia tentativas suspeitas de acesso neste turno.","por_que_importa":"Controles de identidade ajudam a limitar contas abusadas."},
+  {"id":"limite","nome":"Limite de tráfego","tipo":"defesa","custo":2,"alvo":"escala","combo":"arquitetura","o_que_faz":"Limita requisições excessivas neste turno.","por_que_importa":"Uma arquitetura resiliente facilita proteger o serviço sob carga."},
+  {"id":"resposta_rapida","nome":"Equipe de resposta","tipo":"resposta","custo":2,"reducao":5,"o_que_faz":"Mobiliza a equipe para reduzir o impacto do próximo ataque.","por_que_importa":"Ter uma resposta preparada diminui o tempo de reação."},
+  {"id":"contingencia","nome":"Plano de contingência","tipo":"resposta","custo":3,"reducao":9,"o_que_faz":"Ativa medidas de contingência para o próximo ataque.","por_que_importa":"Planos exercitados ajudam a manter serviços essenciais."},
+  {"id":"telemetria","nome":"Telemetria","tipo":"investigacao","custo":1,"o_que_faz":"Revela a próxima intenção do atacante.","por_que_importa":"Sinais observáveis ajudam a equipe a tomar decisões informadas."},
+  {"id":"investigacao","nome":"Investigação de alertas","tipo":"investigacao","custo":2,"o_que_faz":"Revela a próxima intenção e trata um alerta ignorado anterior.","por_que_importa":"Investigar alertas ajuda a descobrir problemas acumulados."},
+  {"id":"refatoracao","nome":"Mutirão de segurança","tipo":"engenharia","custo":3,"o_que_faz":"Corrige uma unidade de dívida de segurança acumulada.","por_que_importa":"Reservar tempo para corrigir riscos evita que se acumulem."}
+]

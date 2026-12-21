@@ -1,0 +1,2 @@
+Assets locais: consulte "Substituir por arte definitiva" no README da raiz.
+O bootstrap só cria arquivos ausentes; --force sobrescreve imagens existentes.

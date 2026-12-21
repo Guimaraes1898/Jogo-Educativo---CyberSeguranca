@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.godot/
+.env
+.env.*
+*.pem
+*.key
+save_campaign.json
+campanha_2d.json

@@ -1,0 +1,15 @@
+{
+  "versao": 1,
+  "entradas": [
+    {"id":"shift_left","titulo":"Shift-Left","texto":"Planejar segurança cedo reduz o custo de reagir mais tarde."},
+    {"id":"segredos","titulo":"Segredos","texto":"Credenciais precisam de armazenamento, controle de acesso e rotação."},
+    {"id":"validacao","titulo":"Validação de entradas","texto":"Verificar dados recebidos reduz riscos de comportamento inesperado."},
+    {"id":"identidade","titulo":"Identidade e autenticação","texto":"Verificações adicionais dificultam o abuso de contas."},
+    {"id":"telemetria","titulo":"Telemetria","texto":"Sinais observáveis apoiam investigação e resposta informadas."},
+    {"id":"resposta","titulo":"Resposta e continuidade","texto":"Conter, recuperar e coordenar a equipe limita o impacto."},
+    {"id":"resiliencia","titulo":"Resiliência","texto":"Planejamento de capacidade e limites ajuda a manter serviços disponíveis."},
+    {"id":"divida","titulo":"Dívida de segurança","texto":"Riscos adiados se acumulam e podem tornar incidentes mais caros."},
+    {"id":"alertas","titulo":"Alertas ignorados","texto":"Sinais não investigados podem ocultar incidentes em andamento."},
+    {"id":"tradeoff","titulo":"Trade-offs de crise","texto":"Conter rapidamente pode afetar disponibilidade; adiar prolonga exposição."}
+  ]
+}

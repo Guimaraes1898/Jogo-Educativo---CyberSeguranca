@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://bro11cokfboc4"]
+
+[ext_resource type="Script" uid="uid://brti0sbsafwv7" path="res://scripts/ui/WorldMap2D.gd" id="1"]
+[ext_resource type="Script" uid="uid://ijfgwj826add" path="res://scripts/ui/WorldMapArt.gd" id="2"]
+[ext_resource type="Script" uid="uid://bsr1ydjr0rl54" path="res://scripts/ui/MapHikari.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://dkxm4spr2c0pd" path="res://scenes/PostMortemScreen.tscn" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="BotaoMapa"]
+bg_color = Color(0.035, 0.08, 0.15, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.73, 0.91, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BotaoMapaHover"]
+bg_color = Color(0.09, 0.18, 0.32, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58, 0.87, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="WorldMap2D" type="Control" unique_id=340081144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1122969960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.018, 0.03, 0.07, 1)
+
+[node name="Margem" type="MarginContainer" parent="." unique_id=1576758699]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Margem" unique_id=1797350847]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Topo" type="HBoxContainer" parent="Margem/Layout" unique_id=1962668543]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Margem/Layout/Topo" unique_id=490685436]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 27
+text = "HIKARI // SHADOW DEFENSE  ·  WORLD MAP"
+
+[node name="NovaCampanha" type="Button" parent="Margem/Layout/Topo" unique_id=1361893495]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Nova campanha"
+
+[node name="Continuar" type="Button" parent="Margem/Layout/Topo" unique_id=206245874]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Continuar save"
+
+[node name="Mapa" type="Control" parent="Margem/Layout" unique_id=901644948]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 420)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2")
+
+[node name="Hikari" type="Node2D" parent="Margem/Layout/Mapa" unique_id=239319071]
+unique_name_in_owner = true
+z_index = 2
+script = ExtResource("3")
+
+[node name="Castelo0" type="Button" parent="Margem/Layout/Mapa" unique_id=1447413278]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 0
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Castelo Aurora"
+
+[node name="Castelo1" type="Button" parent="Margem/Layout/Mapa" unique_id=1580805585]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 0
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Fortaleza Commerce"
+
+[node name="Castelo2" type="Button" parent="Margem/Layout/Mapa" unique_id=1578025435]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 0
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Cidadela Regulada"
+
+[node name="Status" type="Label" parent="Margem/Layout" unique_id=1028208224]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.89, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Escolha Nova campanha ou Continue um salvamento."
+autowrap_mode = 2
+
+[node name="Acoes" type="HBoxContainer" parent="Margem/Layout" unique_id=312982518]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Entrar" type="Button" parent="Margem/Layout/Acoes" unique_id=63434702]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Entrar no castelo"
+
+[node name="Instrucao" type="Label" parent="Margem/Layout/Acoes" unique_id=740058924]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.89, 1, 1)
+text = "Selecione um castelo desbloqueado para conhecer sua situação."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ReverRelatorio" type="Button" parent="Margem/Layout/Acoes" unique_id=1539238099]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("BotaoMapa")
+theme_override_styles/hover = SubResource("BotaoMapaHover")
+theme_override_styles/pressed = SubResource("BotaoMapa")
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+text = "Rever relatório"
+
+[node name="PostMortem" parent="." unique_id=421541043 instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="ConfirmarNova" type="ConfirmationDialog" parent="." unique_id=730762805]
+unique_name_in_owner = true
+title = "Iniciar nova campanha"
+dialog_text = "Uma campanha salva será substituída. Continuar?"
+
+[node name="AvisoErro" type="AcceptDialog" parent="." unique_id=2075386959]
+unique_name_in_owner = true
+title = "Não foi possível continuar"

@@ -1,0 +1,554 @@
+[gd_scene format=3 uid="uid://bltrd76sjs7f2"]
+
+[ext_resource type="Script" uid="uid://dy7j227t3s4ao" path="res://scripts/ui/BattleBoard2D.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://d10wow4mawysd" path="res://scenes/CrisisModal.tscn" id="2"]
+[ext_resource type="Script" uid="uid://bnc5gu6cr2ya1" path="res://scripts/ui/HikariDuel.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://dkxm4spr2c0pd" path="res://scenes/PostMortemScreen.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://cgf7st8px4x2v" path="res://scenes/CodexDrawer.tscn" id="5"]
+[ext_resource type="Script" uid="uid://b6vb3hpe5luai" path="res://scripts/ui/CastleBackdrop.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/ui/CardThrow.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/Tutorial.tscn" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="VidaEmpresaFundo"]
+bg_color = Color(0.01, 0.06, 0.1, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.8, 0.95, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="VidaEmpresaPreenchimento"]
+bg_color = Color(0.04, 0.38, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="VidaInvasorFundo"]
+bg_color = Color(0.08, 0.025, 0.05, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="VidaInvasorPreenchimento"]
+bg_color = Color(0.76, 0.16, 0.3, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Hud"]
+bg_color = Color(0.015, 0.035, 0.07, 0.72)
+border_width_bottom = 1
+border_color = Color(0.28, 0.76, 0.78, 0.65)
+
+[sub_resource type="StyleBoxFlat" id="BotaoHUD"]
+bg_color = Color(0.035, 0.095, 0.16, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.74, 0.88, 0.8)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="BotaoHUDHover"]
+bg_color = Color(0.08, 0.19, 0.3, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.89, 0.98, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="Inspecao"]
+bg_color = Color(0.025, 0.06, 0.11, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.75, 0.78, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="BattleBoard2D" type="Control" unique_id=1474551585]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Castelo" type="Control" parent="." unique_id=871319775]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6")
+
+[node name="AreaCenica" type="Control" parent="." unique_id=1907430280]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.09
+anchor_right = 1.0
+anchor_bottom = 0.81
+offset_left = -4.0
+offset_top = 18.0
+offset_right = -4.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RetratoHikari" type="Control" parent="AreaCenica" unique_id=1974875476]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.06
+anchor_top = 0.52
+anchor_right = 0.2
+anchor_bottom = 0.98
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="RetratoInvasor" type="Control" parent="AreaCenica"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.8
+anchor_top = 0.52
+anchor_right = 0.94
+anchor_bottom = 0.98
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+invasor = true
+
+[node name="CartaLancada" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="Hud" type="PanelContainer" parent="." unique_id=1381959938]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.09
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hud")
+
+[node name="Linhas" type="Control" parent="Hud" unique_id=351966098]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Titulo" type="Label" parent="Hud/Linhas" unique_id=1726922335]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.37
+offset_left = 12.0
+offset_top = 2.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.53, 0.91, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "HIKARI // SHADOW DEFENSE  ·  CASTELO AURORA"
+vertical_alignment = 1
+
+[node name="Intencao" type="Label" parent="Hud/Linhas" unique_id=507642771]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37
+anchor_right = 0.57
+offset_top = 2.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.82, 0.91, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "Intenção oculta"
+vertical_alignment = 1
+
+[node name="Energia" type="Label" parent="Hud/Linhas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.57
+anchor_right = 0.77
+offset_top = 2.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.51, 1)
+theme_override_font_sizes/font_size = 18
+text = "ENERGIA 4 / 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="BarraIntegridade" type="ProgressBar" parent="Hud/Linhas" unique_id=608615576]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78
+anchor_right = 0.99
+offset_top = 5.0
+offset_bottom = 29.0
+grow_horizontal = 2
+value = 100.0
+show_percentage = false
+theme_override_styles/background = SubResource("VidaEmpresaFundo")
+theme_override_styles/fill = SubResource("VidaEmpresaPreenchimento")
+
+[node name="VidaEmpresa" type="Label" parent="Hud/Linhas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.78
+anchor_right = 0.99
+offset_top = 5.0
+offset_bottom = 29.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "EMPRESA 100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Metricas" type="Label" parent="Hud/Linhas" unique_id=1222574956]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.36
+anchor_bottom = 1.0
+offset_left = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+text = "Métricas"
+vertical_alignment = 1
+
+[node name="ZonaPreparacao" type="Label" parent="Hud/Linhas" unique_id=1917047156]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36
+anchor_top = 0.5
+anchor_right = 0.48
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.82, 0.91, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Shift-Left: 0"
+vertical_alignment = 1
+
+[node name="AmeacaAtiva" type="Label" parent="Hud/Linhas" unique_id=1634769844]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48
+anchor_top = 0.5
+anchor_right = 0.65
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.42, 0.91, 0.94, 1)
+theme_override_font_sizes/font_size = 10
+text = "Ameaça oculta"
+vertical_alignment = 1
+
+[node name="SeloVeredito" type="Label" parent="Hud/Linhas" unique_id=1568642965]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.5
+anchor_right = 0.77
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.56, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "VEREDITO: —"
+vertical_alignment = 1
+
+[node name="BarraInvasor" type="ProgressBar" parent="Hud/Linhas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.78
+anchor_top = 0.55
+anchor_right = 0.99
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 15.0
+value = 15.0
+show_percentage = false
+theme_override_styles/background = SubResource("VidaInvasorFundo")
+theme_override_styles/fill = SubResource("VidaInvasorPreenchimento")
+
+[node name="VidaInvasor" type="Label" parent="Hud/Linhas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.78
+anchor_top = 0.55
+anchor_right = 0.99
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "INVASOR 15 / 15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotsShiftLeft" type="HFlowContainer" parent="Hud/Linhas" unique_id=1731501997]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+
+[node name="Mao" type="GridContainer" parent="." unique_id=2048818213]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.81
+anchor_right = 1.0
+anchor_bottom = 0.94
+offset_left = 14.0
+offset_top = 4.0
+offset_right = -14.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 8
+columns = 7
+
+[node name="Rodape" type="PanelContainer" parent="." unique_id=601675235]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.94
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Hud")
+
+[node name="Acoes" type="HBoxContainer" parent="Rodape" unique_id=1411133529]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="EncerrarTurno" type="Button" parent="Rodape/Acoes" unique_id=1470303855]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Enfrentar ataque"
+
+[node name="EncerrarDuelo" type="Button" parent="Rodape/Acoes" unique_id=1319942949]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Ver post-mortem"
+
+[node name="AbrirDetalhes" type="Button" parent="Rodape/Acoes" unique_id=1958474382]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Detalhes"
+
+[node name="AbrirTutorial" type="Button" parent="Rodape/Acoes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Tutorial"
+
+[node name="Salvar" type="Button" parent="Rodape/Acoes" unique_id=1202688985]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Salvar"
+
+[node name="AbrirCodex" type="Button" parent="Rodape/Acoes" unique_id=1045158471]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Codex"
+
+[node name="VoltarMapa" type="Button" parent="Rodape/Acoes" unique_id=536085147]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Mapa"
+
+[node name="Mensagens" type="VBoxContainer" parent="Rodape/Acoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_constants/separation = 0
+
+[node name="Orientacao" type="Label" parent="Rodape/Acoes/Mensagens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Hikari: Cada escolha protege pessoas."
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="Salvamento" type="Label" parent="Rodape/Acoes/Mensagens" unique_id=1452464876]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+vertical_alignment = 1
+
+[node name="Inspecao" type="PanelContainer" parent="." unique_id=1988147576]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75
+anchor_top = 0.58
+anchor_right = 0.995
+anchor_bottom = 0.81
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Inspecao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Inspecao" unique_id=1065984550]
+layout_mode = 2
+
+[node name="FecharDetalhes" type="Button" parent="Inspecao/Conteudo" unique_id=687403391]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("BotaoHUD")
+theme_override_styles/pressed = SubResource("BotaoHUD")
+theme_override_styles/hover = SubResource("BotaoHUDHover")
+text = "Fechar detalhes"
+
+[node name="DetalhesCarta" type="RichTextLabel" parent="Inspecao/Conteudo" unique_id=1712173240]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Passe o mouse ou selecione uma carta para inspecionar."
+
+[node name="Contexto" type="Label" parent="Inspecao/Conteudo" unique_id=1052555909]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="DetalheVeredito" type="Label" parent="Inspecao/Conteudo" unique_id=2081749615]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FalaHikari" type="Label" parent="Inspecao/Conteudo" unique_id=1734317817]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Feedback" type="Label" parent="Inspecao/Conteudo" unique_id=1341506188]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PostMortem" parent="." unique_id=936515416 instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="CodexDrawer" parent="." unique_id=2108881024 instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="CrisisModal" parent="." unique_id=303124632 instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Tutorial" parent="." instance=ExtResource("8")]
+unique_name_in_owner = true
+layout_mode = 1
+z_index = 20
+
+[node name="AvisoErro" type="AcceptDialog" parent="." unique_id=26002426]
+unique_name_in_owner = true
+title = "Não foi possível continuar"
+
+[node name="Banner" type="Label" parent="." unique_id=951359921]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "COMBO!"
+horizontal_alignment = 1

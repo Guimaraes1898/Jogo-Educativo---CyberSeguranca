@@ -1,0 +1,8 @@
+{
+  "versao": 1,
+  "atos": [
+    {"id":"startup_aurora","nome":"Ato 1 — Startup de Pagamentos Aurora","contexto":"A Aurora prepara pagamentos para pequenos negócios sob pressão de lançamento.","fala":"Hikari: Mesmo um MVP precisa proteger as pessoas!","meta":"Proteger credenciais e entradas antes do lançamento.","ia":{"descricao":"Sombra começa com segredos e explora entradas, aumentando a pressão conforme as cicatrizes.","por_divida":2,"por_alerta":0,"maximo":10},"ameacas":["segredo_log","entrada_maliciosa","chave_vazada","arquivo_suspeito","conta_abusada"]},
+    {"id":"ecommerce_pico","nome":"Ato 2 — E-commerce sob Pico","contexto":"Uma loja virtual enfrenta muitos clientes enquanto atacantes abusam de contas e tráfego.","fala":"Hikari: Cada pedido representa alguém que confia em nós!","meta":"Conter abuso de contas e preservar a operação do checkout.","ia":{"descricao":"Sombra explora acesso e escala; dívida e alertas herdados ampliam seus ataques.","por_divida":2,"por_alerta":1,"maximo":10},"ameacas":["credenciais_reutilizadas","pico_abusivo","checkout_invadido","bots_login","sobrecarga_api"]},
+    {"id":"infra_critica","nome":"Ato 3 — Infraestrutura Crítica","contexto":"Uma operadora regulada depende de serviços conectados para atender comunidades.","fala":"Hikari: Segurança é cuidar de quem depende destes serviços!","meta":"Conter incidentes em cadeia e preservar a continuidade.","ia":{"descricao":"Sombra encadeia acesso, operação e segredos, aproveitando a dívida e alertas herdados.","por_divida":2,"por_alerta":1,"maximo":10},"ameacas":["acesso_fornecedor","movimento_lateral","integracao_exposta","operacao_suspeita","ataque_cadeia"]}
+  ]
+}
