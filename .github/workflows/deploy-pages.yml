@@ -23,8 +23,6 @@ jobs:
           version: 4.8.0
           include-templates: true
 
-      - uses: actions/configure-pages@v5
-
       - name: Import Godot resources
         run: godot --headless --editor --path Godot4 --import
 
@@ -33,6 +31,8 @@ jobs:
           mkdir -p site
           godot --headless --path Godot4 --export-release "Jogo Educacional - CyberSegurança" "$GITHUB_WORKSPACE/site/index.html"
           test -s site/index.html
+
+      - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
         with:
