@@ -33,8 +33,6 @@ jobs:
           godot --headless --path Godot4 --export-release "Jogo Educacional - CyberSegurança" "$GITHUB_WORKSPACE/site/index.html"
           test -s site/index.html
 
-      - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
@@ -49,5 +47,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
+
       - id: deployment
         uses: actions/deploy-pages@v4

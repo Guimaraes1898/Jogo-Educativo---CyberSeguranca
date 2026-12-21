@@ -63,8 +63,9 @@ com Godot 4.8 e publica o resultado no GitHub Pages quando há alterações em
 depende de cabeçalhos especiais do servidor.
 
 Na primeira publicação, abra **Settings → Pages** no repositório e selecione
-**GitHub Actions** como fonte. Depois que o workflow terminar com sucesso, o
-jogo estará disponível em
+**GitHub Actions** como fonte. Sem essa configuração, o build ainda gera o
+artefato, mas a etapa de publicação falha. Depois de configurar o Pages,
+execute o workflow novamente; quando terminar com sucesso, o jogo estará disponível em
 `https://guimaraes1898.github.io/Jogo-Educativo---CyberSeguranca/`.
 
 ## Roteiro rápido: duelo e transição
