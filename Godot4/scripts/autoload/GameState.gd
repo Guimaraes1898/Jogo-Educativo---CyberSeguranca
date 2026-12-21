@@ -288,6 +288,11 @@ func carregar_dados() -> Error:
 				return _falhar("Configuração de IA inválida: " + campo)
 		if not item["ia"].has("descricao") or not _texto(item["ia"]["descricao"]):
 			return _falhar("Descrição da IA ausente.")
+		if item.has("chefe"):
+			if not item["chefe"] is Dictionary or not _texto(item["chefe"].get("nome", "")) \
+					or not _inteiro(item["chefe"].get("vida", 0), 1, 1000) \
+					or not _inteiro(item["chefe"].get("escudo", -1), 0, 100):
+				return _falhar("Configuração do chefe inválida: " + item["id"])
 		ids_atos.append(item["id"])
 		var ato: Dictionary = item.duplicate(true)
 		ato["ameacas"] = []
@@ -331,6 +336,17 @@ func obter_cartas() -> Array:
 
 func obter_atos() -> Array:
 	return _atos.duplicate(true)
+
+
+func obter_chefe_atual() -> Dictionary:
+	if _estado["duelo"] == null:
+		return {}
+	return _ato_por_id(_estado["duelo"]["ato_id"]).get("chefe", {}).duplicate(true)
+
+
+func obter_vida_maxima_inimigo() -> int:
+	var chefe := obter_chefe_atual()
+	return int(chefe["vida"]) if not chefe.is_empty() else VIDA_INIMIGO
 
 
 func obter_combos() -> Array:
@@ -384,7 +400,7 @@ func iniciar_proximo_ato() -> Error:
 		"preparadas": [], "jogadas": [], "cartas_usadas": [],
 		"revelada": false, "crise": null, "historico": [],
 		"pending_actions": [], "active_viruses": [], "armed_traps": [],
-		"advance_pressure": 0, "vida_inimigo": VIDA_INIMIGO
+		"advance_pressure": 0, "vida_inimigo": int(_atos[indice].get("chefe", {}).get("vida", VIDA_INIMIGO))
 	}
 	_estado["duelo"]["mao"] = _sortear_mao(_estado["duelo"])
 	_notificar()
@@ -645,14 +661,18 @@ func _status_inimigo(duelo: Dictionary) -> Dictionary:
 
 
 func _dano_carta(carta: Dictionary, duelo: Dictionary) -> int:
+	var dano := int(carta.get("reducao", 0))
 	if carta["tipo"] == "investigacao":
 		var util: bool = not duelo["revelada"] \
 			or (carta["efeito"] == "investigar_alertas" and int(_estado["alertas_ignorados"]) > 0) \
 			or (bool(carta.get("limpa_virus", false)) and not duelo["active_viruses"].is_empty())
-		return DANO_UTILITARIO if util else 0
-	if carta["tipo"] == "engenharia":
-		return DANO_UTILITARIO if int(_estado["divida"]) > 0 else 0
-	return int(carta.get("reducao", 0))
+		dano = DANO_UTILITARIO if util else 0
+	elif carta["tipo"] == "engenharia":
+		dano = DANO_UTILITARIO if int(_estado["divida"]) > 0 else 0
+	var chefe: Dictionary = _ato_por_id(duelo["ato_id"]).get("chefe", {})
+	if not chefe.is_empty() and duelo["preparadas"].is_empty() and carta["tipo"] != "prevencao":
+		dano = maxi(0, dano - int(chefe["escudo"]))
+	return dano
 
 
 func obter_dano_carta(id: String) -> int:
@@ -975,15 +995,19 @@ func _avancar(duelo: Dictionary, ajuste_energia: int = 0) -> void:
 	duelo["jogadas"] = []
 	duelo["revelada"] = false
 	var ato := _ato_por_id(duelo["ato_id"])
-	if int(duelo["integridade"]) == 0 or int(duelo["indice"]) == ato["ameacas"].size():
+	var chefe: Dictionary = ato.get("chefe", {})
+	var chefe_derrotado := not chefe.is_empty() and int(duelo["vida_inimigo"]) == 0
+	if int(duelo["integridade"]) == 0 or int(duelo["indice"]) == ato["ameacas"].size() or chefe_derrotado:
 		duelo["fase"] = "finalizado"
 		duelo["pontos"] = 0
-		duelo["vida_inimigo"] = 0
+		if chefe.is_empty():
+			duelo["vida_inimigo"] = 0
 		duelo["mao"] = []
 	else:
 		duelo["fase"] = "acao"
 		duelo["pontos"] = clampi(PONTOS_POR_TURNO + ajuste_energia, 0, PONTOS_POR_TURNO)
-		duelo["vida_inimigo"] = VIDA_INIMIGO
+		if chefe.is_empty():
+			duelo["vida_inimigo"] = VIDA_INIMIGO
 		duelo["mao"] = _sortear_mao(duelo)
 
 
@@ -1011,7 +1035,11 @@ func _final_campanha() -> Dictionary:
 		if int(duelo["integridade"]) == 0:
 			perdas += 1
 	var final := "Defesa sólida: Hikari fortaleceu os serviços e protegeu a confiança das pessoas."
-	if perdas > 0 or int(_estado["divida"]) >= 8:
+	var ultimo: Dictionary = _estado["duelos"][-1]
+	var chefe: Dictionary = _ato_por_id(ultimo["ato_id"]).get("chefe", {})
+	if not chefe.is_empty() and int(ultimo["vida_inimigo"]) > 0:
+		final = "Nexo resistiu: a equipe precisa reconstruir suas defesas antes que a Sombra volte a avançar."
+	elif perdas > 0 or int(_estado["divida"]) >= 8:
 		final = "Incidente grave: a equipe precisará reconstruir serviços e enfrentar as cicatrizes acumuladas."
 	elif int(_estado["divida"]) >= 4 or int(_estado["reputacao"]) < 75:
 		final = "Vitória com desgaste: os serviços resistiram, mas a equipe ainda enfrenta custos e riscos."
@@ -1078,7 +1106,9 @@ func _validar_duelo(duelo: Variant, arquivado: bool) -> bool:
 			return false
 	if not _inteiro(duelo["pontos"], 0, PONTOS_POR_TURNO) or not _inteiro(duelo["agressividade"], 0, 10):
 		return false
-	if duelo.has("vida_inimigo") and (not _inteiro(duelo["vida_inimigo"], 0, VIDA_INIMIGO)
+	var chefe: Dictionary = ato.get("chefe", {})
+	var vida_maxima := int(chefe.get("vida", VIDA_INIMIGO))
+	if duelo.has("vida_inimigo") and (not _inteiro(duelo["vida_inimigo"], 0, vida_maxima)
 			or (duelo["fase"] == "acao" and int(duelo["vida_inimigo"]) == 0)):
 		return false
 	if duelo.has("advance_pressure") and not _inteiro(duelo["advance_pressure"], 0, 2):
@@ -1182,7 +1212,8 @@ func _validar_duelo(duelo: Variant, arquivado: bool) -> bool:
 		return false
 	if duelo["fase"] == "acao" and (indice >= ato["ameacas"].size() or int(duelo["integridade"]) == 0):
 		return false
-	if duelo["fase"] == "finalizado" and indice < ato["ameacas"].size() and int(duelo["integridade"]) != 0:
+	if duelo["fase"] == "finalizado" and indice < ato["ameacas"].size() and int(duelo["integridade"]) != 0 \
+			and (chefe.is_empty() or int(duelo.get("vida_inimigo", vida_maxima)) != 0):
 		return false
 	if arquivado:
 		for chave in ["divida_ao_final", "alertas_ao_final"]:
@@ -1240,8 +1271,9 @@ func _normalizar_estado(estado: Dictionary) -> void:
 		duelo["active_viruses"] = duelo.get("active_viruses", []).duplicate(true)
 		duelo["armed_traps"] = duelo.get("armed_traps", []).duplicate(true)
 		duelo["advance_pressure"] = int(duelo.get("advance_pressure", 0))
+		var vida_maxima := int(_ato_por_id(duelo["ato_id"]).get("chefe", {}).get("vida", VIDA_INIMIGO))
 		duelo["vida_inimigo"] = int(duelo.get("vida_inimigo",
-			0 if duelo["fase"] == "finalizado" else VIDA_INIMIGO))
+			0 if duelo["fase"] == "finalizado" else vida_maxima))
 		if not duelo.has("mao"):
 			duelo["mao"] = [] if duelo["fase"] == "finalizado" else _sortear_mao(duelo)
 		for chave in ["indice", "integridade", "disponibilidade", "pontos", "agressividade",

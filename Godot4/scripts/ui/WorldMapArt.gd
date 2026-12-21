@@ -5,9 +5,11 @@ const FUNDO = preload("res://assets/arte/mapa.png")
 
 func posicoes() -> Array[Vector2]:
 	return [
-		Vector2(size.x * 0.16, size.y * 0.64),
-		Vector2(size.x * 0.50, size.y * 0.36),
-		Vector2(size.x * 0.83, size.y * 0.63)
+		Vector2(size.x * 0.10, size.y * 0.64),
+		Vector2(size.x * 0.30, size.y * 0.36),
+		Vector2(size.x * 0.50, size.y * 0.64),
+		Vector2(size.x * 0.70, size.y * 0.36),
+		Vector2(size.x * 0.90, size.y * 0.64)
 	]
 
 
@@ -49,8 +51,8 @@ func _draw() -> void:
 
 
 func _desenhar_portal(centro: Vector2, indice: int) -> void:
-	var ciano := Color("71eaff")
-	var violeta := Color("a68aff")
+	var ciano := Color("ff9cbd") if indice == 4 else Color("71eaff")
+	var violeta := Color("ed5b9e") if indice == 4 else Color("a68aff")
 	var raio := 28.0
 	draw_circle(centro, raio + 12.0, Color(0.22, 0.42, 0.92, 0.1))
 	draw_arc(centro, raio + 7.0, 0.0, TAU, 48, Color(violeta.r, violeta.g, violeta.b, 0.55), 2.0)

@@ -1,6 +1,7 @@
 # Guardiã do Código — campanha 2D
 
-Hikari protege pessoas e sistemas em uma campanha de três atos no Godot 4.4.1.
+Hikari protege pessoas e sistemas em uma campanha de cinco atos no Godot 4.
+Esta versão foi testada no Godot 4.8; a compatibilidade com 4.4.1 não foi verificada.
 Não é necessário programar para jogar. A arena usa uma direção cyber-monarch
 original: cenários ilustrados em azul-violeta, ícones de segurança e Hikari
 e os invasores como cyber-samurais em ilustrações de anime, com armadura
@@ -45,7 +46,7 @@ o fundo com ícones próprios de cada controle de segurança.
 5. Clique em **Enfrentar ataque**. Em uma crise, leia os efeitos e escolha
    uma opção. Ao fim do ato, abra o post-mortem e volte ao mapa para entrar no
    castelo seguinte. No primeiro duelo, Hikari orienta as escolhas no rodapé e
-   comenta o dano e a redução reais do primeiro ataque. Depois do terceiro
+   comenta o dano e a redução reais do primeiro ataque. Depois do quinto
    ato, leia o final da campanha.
 6. O botão **Codex** mostra conceitos desbloqueados por cartas, crises e
    cicatrizes. Use **Salvar** ou confie no salvamento automático.
@@ -67,8 +68,10 @@ o fundo com ícones próprios de cada controle de segurança.
 - **Ato 1 — Startup de Pagamentos:** segredos, entradas e fundamentos.
 - **Ato 2 — E-commerce sob Pico:** autenticação, abuso, escala e checkout.
 - **Ato 3 — Infraestrutura Crítica:** dependências, contenção e continuidade.
+- **Ato 4 — Rede de Confiança:** fornecedores, integrações e continuidade.
+- **Ato 5 — Núcleo da Sombra:** Hikari enfrenta Nexo, o Arquiteto do Vazio.
 
-O catálogo tem 14 cartas, 6 combos e 15 ameaças. Em cada turno são sorteadas
+O catálogo tem 14 cartas, 6 combos e 25 ameaças. Em cada turno são sorteadas
 cinco cartas distintas. A mão inclui pelo menos uma defesa e uma prevenção
 ainda não preparada; se todas as prevenções estiverem preparadas, entram outras
 cartas em seu lugar. Prevenções já preparadas não voltam à mão nos turnos
@@ -77,7 +80,7 @@ investigações valem para o turno. A energia começa em 4 e é renovada a cada
 rodada, sujeita à consequência de energia da crise anterior. Uma consequência
 de energia não se aplica se não houver próxima rodada.
 
-Cada invasor começa com **15 de vida**, exibida junto da energia no HUD.
+Cada invasor comum começa com **15 de vida**, exibida junto da energia no HUD.
 Hikari arremessa uma carta para cada ação: cartas que reduzem dano causam ao
 invasor um valor igual à sua redução, independentemente do alvo; isso não
 revela a intenção escondida. Investigação causa 2 de dano quando revela a
@@ -88,6 +91,21 @@ após resolver os efeitos anteriores. Vírus, armadilhas e projéteis que já
 estavam ativos continuam podendo causar dano ou provocar crise. O próximo
 invasor começa com 15 de vida; se o ato terminar, o relatório fica disponível.
 O dano é uma representação educativa simplificada, não um ataque real.
+
+### Big boss: Nexo
+
+Nexo acredita que equipes pressionadas sempre deixarão a segurança para depois.
+Seu duelo começa com uma abertura de história que pode ser pulada. Ele possui
+**36 de vida**, que permanece entre turnos, e cinco ações planejadas. Enquanto
+nenhuma prevenção estiver preparada, seu escudo reduz em 2 o dano de cada carta
+que não seja de prevenção, até o mínimo de zero. Jogar uma prevenção rompe o
+escudo para o restante do ato; a própria carta de prevenção já causa seu dano
+normal. O ATQ mostrado na carta considera o escudo.
+
+Zerar a vida de Nexo cancela a ação atual e encerra o ato após os efeitos
+anteriores e eventuais crises. Se a integridade acabar ou os cinco turnos
+terminarem com Nexo ainda vivo, a campanha tem um desfecho de derrota. O
+histórico e os finais também consideram as cicatrizes dos atos anteriores.
 
 Cada ato usa uma sequência fixa de ameaças descrita nos dados. A IA acrescenta
 pressão ao iniciar o ato conforme a dívida e, nos atos 2 e 3, os alertas
@@ -140,6 +158,7 @@ Erros de leitura e gravação aparecem na interface. Se o novo arquivo ainda nã
 existir, o jogo aceita o salvamento anterior `user://campanha_2d.json`; ao
 salvar novamente, grava o novo arquivo sem apagar o antigo. O salvamento
 Python é independente.
+Campanhas salvas após o antigo terceiro ato podem continuar nas novas etapas.
 Saves anteriores sem a vida do invasor são carregados com 15 pontos em
 duelos ativos; novos saves preservam a vida restante. Saves anteriores sem
 mão recebem um sorteio que preserva as cartas já jogadas no turno; novos
@@ -163,7 +182,7 @@ tests/
   test_turn_verdict.gd, test_campaign.gd, test_enemy_actions.gd,
   test_world_map.gd, test_arena_layout.gd, test_enemy_portraits.gd,
   test_visual_effects.gd, test_card_inspection.gd, test_episode_intro.gd,
-  test_enemy_health.gd, test_hand_tutorial.gd
+  test_enemy_health.gd, test_hand_tutorial.gd, test_boss_campaign.gd
 ```
 
 ### Árvore das cenas principais
@@ -173,7 +192,7 @@ WorldMap2D (Control)
 ├── Fundo
 ├── Margem / Layout
 │   ├── Topo (nova campanha e continuar)
-│   ├── Mapa (caminho, Hikari animada e três castelos)
+│   ├── Mapa (caminho, Hikari animada e cinco destinos)
 │   ├── Status (cicatrizes)
 │   └── Acoes (entrar e rever relatório)
 ├── PostMortem
@@ -233,6 +252,7 @@ godot --headless --path . --script res://tests/test_card_inspection.gd
 godot --headless --path . --script res://tests/test_episode_intro.gd
 godot --headless --path . --script res://tests/test_enemy_health.gd
 godot --headless --path . --script res://tests/test_hand_tutorial.gd
+godot --headless --path . --script res://tests/test_boss_campaign.gd
 ```
 
 Feche esse PowerShell ao terminar para descartar a alteração de ambiente.

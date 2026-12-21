@@ -16,6 +16,7 @@ const APRESENTACAO = preload("res://scripts/ui/CardPresentation.gd")
 @onready var energia: Label = %Energia
 @onready var vida_invasor: Label = %VidaInvasor
 @onready var barra_invasor: ProgressBar = %BarraInvasor
+@onready var status_chefe: Label = %StatusChefe
 @onready var carta_lancada: Control = %CartaLancada
 @onready var mao: GridContainer = %Mao
 @onready var botao_turno: Button = %EncerrarTurno
@@ -100,8 +101,11 @@ func _atualizar_vida_invasor(duelo: Variant) -> void:
 	vida_invasor.visible = mostrar
 	if mostrar:
 		var vida := int(duelo["vida_inimigo"])
+		var vida_maxima: int = GameState.obter_vida_maxima_inimigo()
+		barra_invasor.max_value = vida_maxima
 		barra_invasor.value = vida
-		vida_invasor.text = "INVASOR %d / %d" % [vida, GameState.VIDA_INIMIGO]
+		vida_invasor.text = "%s %d / %d" % [
+			"CHEFE" if not GameState.obter_chefe_atual().is_empty() else "INVASOR", vida, vida_maxima]
 
 
 func _mostrar_carta_lancada(_id: String, dano: int, vida: int) -> void:
@@ -113,7 +117,9 @@ func _mostrar_carta_lancada(_id: String, dano: int, vida: int) -> void:
 		barra_invasor.visible = true
 		vida_invasor.visible = true
 		barra_invasor.value = 0
-		vida_invasor.text = "INVASOR 0 / %d" % GameState.VIDA_INIMIGO
+		vida_invasor.text = "%s 0 / %d" % [
+			"CHEFE" if not GameState.obter_chefe_atual().is_empty() else "INVASOR",
+			GameState.obter_vida_maxima_inimigo()]
 		if _animacao_vida != null and _animacao_vida.is_running():
 			_animacao_vida.kill()
 		_animacao_vida = create_tween()
@@ -130,9 +136,16 @@ func _atualizar_estado(estado: Dictionary) -> void:
 	if not _vida_em_transicao:
 		_atualizar_vida_invasor(duelo)
 	_atualizar_orientacao(estado)
+	var chefe: Dictionary = GameState.obter_chefe_atual()
+	status_chefe.visible = not chefe.is_empty() and duelo != null and duelo["fase"] != "finalizado"
+	if status_chefe.visible:
+		status_chefe.text = "NEXO // ESCUDO: %s" % (
+			"ATIVO −%d ATQ · prepare Shift-Left" % int(chefe["escudo"])
+			if duelo["preparadas"].is_empty() else "ROMPIDO · prevenção ativa")
 	var indice_invasor := -1
 	if duelo != null and duelo["fase"] != "finalizado":
-		indice_invasor = estado["duelos"].size() + int(duelo["indice"])
+		indice_invasor = 4 if not chefe.is_empty() else estado["duelos"].size() + int(duelo["indice"])
+	invasor.chefe = not chefe.is_empty()
 	invasor.selecionar_invasor(indice_invasor)
 	botao_turno.disabled = duelo == null or duelo["fase"] != "acao"
 	botao_final.disabled = duelo == null or duelo["fase"] != "finalizado"
@@ -195,7 +208,7 @@ func _atualizar_estado(estado: Dictionary) -> void:
 		duelo["integridade"], duelo["disponibilidade"], duelo["pontos"],
 		estado["divida"], estado["alertas_ignorados"], estado["reputacao"]]
 	if duelo["fase"] == "finalizado":
-		intencao.text = "Duelo encerrado"
+		intencao.text = "Nexo resistiu" if not chefe.is_empty() and int(duelo["vida_inimigo"]) > 0 else "Duelo encerrado"
 	elif duelo["fase"] == "crise":
 		intencao.text = "Crise em andamento"
 		ameaca_ativa.text = "AMEAÇA: crise"
@@ -401,7 +414,8 @@ func _mostrar_ataque(evento: Dictionary) -> void:
 	if bool(evento.get("neutralizada", false)):
 		mensagem = "%s: invasor neutralizado antes de atacar. Efeitos anteriores causaram %d de dano." % [
 			evento["nome"], evento["dano"]]
-		_mostrar_banner("INVASOR NEUTRALIZADO — PRÓXIMO TURNO")
+		_mostrar_banner("NEXO NEUTRALIZADO — FIM DO DUELO" if not GameState.obter_chefe_atual().is_empty() \
+			else "INVASOR NEUTRALIZADO")
 	if not evento["combos"].is_empty():
 		mensagem += " Combo Shift-Left ativado!"
 	for acao in evento.get("acoes_inimigas", []):

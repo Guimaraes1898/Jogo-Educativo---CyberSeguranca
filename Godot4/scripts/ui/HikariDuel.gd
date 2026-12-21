@@ -11,6 +11,11 @@ const INVASORES: Array[Texture2D] = [
 
 @export var invasor := false
 
+var chefe := false:
+	set(valor):
+		chefe = valor
+		queue_redraw()
+
 var expressao := "normal":
 	set(valor):
 		expressao = valor
@@ -84,6 +89,11 @@ func _finalizar_ataque() -> void:
 
 func _draw() -> void:
 	var textura: Texture2D = INVASORES[indice_invasor] if invasor else HIKARI
+	if invasor and chefe:
+		var centro := Vector2(size.x * 0.5, size.y * 0.43)
+		var raio := minf(size.x, size.y) * 0.4
+		draw_circle(centro, raio * 1.12, Color(0.7, 0.08, 0.4, 0.12))
+		draw_arc(centro, raio, 0.0, TAU, 64, Color(0.95, 0.35, 0.7, 0.7), 3.0, true)
 	var escala := minf(size.x / textura.get_width(), (size.y - 2.0) / textura.get_height())
 	var dimensoes := textura.get_size() * escala
 	var posicao := Vector2((size.x - dimensoes.x) / 2.0 + impulso * _sentido_impulso,

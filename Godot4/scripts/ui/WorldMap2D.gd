@@ -11,7 +11,7 @@ const ABERTURA = preload("res://scenes/EpisodeIntro.tscn")
 @onready var confirmar: ConfirmationDialog = %ConfirmarNova
 @onready var aviso: AcceptDialog = %AvisoErro
 @onready var post_mortem: Control = %PostMortem
-@onready var castelos: Array[Button] = [%Castelo0, %Castelo1, %Castelo2]
+@onready var castelos: Array[Button] = [%Castelo0, %Castelo1, %Castelo2, %Castelo3, %Castelo4]
 
 var _sessao_ativa := false
 var _selecionado := 0
@@ -24,7 +24,7 @@ var _abertura_ativa := false
 func _ready() -> void:
 	var estado: Dictionary = GameState.obter_estado()
 	_sessao_ativa = estado["duelo"] != null or not estado["duelos"].is_empty()
-	var ultimo := mini(2, estado["duelos"].size())
+	var ultimo := mini(castelos.size() - 1, estado["duelos"].size())
 	_selecionado = ultimo
 	_posicao_atual = maxi(0, ultimo - 1) if _sessao_ativa else 0
 	%NovaCampanha.pressed.connect(_pedir_nova)
@@ -68,7 +68,9 @@ func _atualizar() -> void:
 	if not _sessao_ativa:
 		status.text = "Escolha Nova campanha ou Continue um salvamento."
 		return
-	var nomes := ["Castelo Aurora", "Fortaleza Commerce", "Cidadela Regulada"]
+	var nomes: Array[String] = []
+	for castelo in castelos:
+		nomes.append(castelo.text)
 	if _selecionado < concluido:
 		var relatorio: Dictionary = estado["duelos"][_selecionado]
 		status.text = "%s — concluído | Integridade %d | Dívida %d | Alertas %d | Reputação %d" % [
@@ -105,7 +107,7 @@ func _continuar() -> void:
 		return
 	_sessao_ativa = true
 	var estado: Dictionary = GameState.obter_estado()
-	_selecionado = mini(2, estado["duelos"].size())
+	_selecionado = mini(castelos.size() - 1, estado["duelos"].size())
 	_posicao_atual = _selecionado
 	_posicionar()
 	_atualizar()
@@ -145,9 +147,12 @@ func _entrar() -> void:
 	var estado: Dictionary = GameState.obter_estado()
 	if not _sessao_ativa or _andando or _abertura_ativa or _selecionado != estado["duelos"].size():
 		return
-	if estado["duelo"] == null and estado["duelos"].is_empty():
+	if estado["duelo"] == null and (estado["duelos"].is_empty() \
+			or not GameState.obter_atos()[_selecionado].get("chefe", {}).is_empty()):
 		_abertura_ativa = true
 		var abertura = ABERTURA.instantiate()
+		if not estado["duelos"].is_empty():
+			abertura.falas = abertura.FALAS_CHEFE
 		add_child(abertura)
 		abertura.concluido.connect(_iniciar_apos_abertura)
 		return

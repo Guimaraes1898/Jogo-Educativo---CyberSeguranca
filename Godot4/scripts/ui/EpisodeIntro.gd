@@ -10,8 +10,16 @@ const FALAS := [
 	{"nome": "HIKARI", "texto": "Não precisamos esperar o incidente. Cada carta representa uma escolha: prevenção, defesa, investigação ou resposta."},
 	{"nome": "SISTEMA // PRIMEIRO DUELO", "texto": "Você não precisa programar. Observe o custo EN e o efeito das cartas, prepare sua estratégia e escolha Enfrentar ataque."}
 ]
+const FALAS_CHEFE := [
+	{"nome": "EPISÓDIO FINAL // NÚCLEO DA SOMBRA", "texto": "Os sinais nas empresas levavam ao mesmo lugar: uma rede de serviços conectados, onde decisões adiadas se transformaram em riscos compartilhados."},
+	{"nome": "NEXO // ARQUITETO DO VAZIO", "texto": "Eu sou Nexo. Não precisei vencer cada defesa: esperei que vocês acreditassem que a segurança podia ficar para depois."},
+	{"nome": "HIKARI", "texto": "Você confundiu pressa com esperança. Cada pessoa que depende desses serviços merece uma arquitetura que cuide dela desde o início!"},
+	{"nome": "SISTEMA // ESCUDO ADAPTATIVO", "texto": "Nexo mantém 36 de vida entre turnos. Sem uma prevenção preparada, seu escudo reduz em 2 o dano de cada carta. Uma prevenção rompe o escudo para o resto do ato."},
+	{"nome": "HIKARI", "texto": "Vamos proteger a rede e enfrentar a raiz do problema. Nexo, suas sombras não decidem o futuro!"}
+]
 
 var indice := 0
+var falas: Array = FALAS
 
 @onready var nome_fala: Label = %NomeFala
 @onready var texto_fala: Label = %TextoFala
@@ -23,19 +31,21 @@ var indice := 0
 func _ready() -> void:
 	proximo.pressed.connect(_avancar)
 	pular.pressed.connect(_concluir)
+	if falas == FALAS_CHEFE:
+		$Invasor.texture = load("res://assets/personagens/invasor_05.png")
 	_atualizar()
 	proximo.grab_focus()
 
 
 func _atualizar() -> void:
-	nome_fala.text = FALAS[indice]["nome"]
-	texto_fala.text = FALAS[indice]["texto"]
-	progresso.text = "%d / %d" % [indice + 1, FALAS.size()]
-	proximo.text = "Começar duelo" if indice == FALAS.size() - 1 else "Continuar"
+	nome_fala.text = falas[indice]["nome"]
+	texto_fala.text = falas[indice]["texto"]
+	progresso.text = "%d / %d" % [indice + 1, falas.size()]
+	proximo.text = "Começar duelo" if indice == falas.size() - 1 else "Continuar"
 
 
 func _avancar() -> void:
-	if indice == FALAS.size() - 1:
+	if indice == falas.size() - 1:
 		_concluir()
 	else:
 		indice += 1
