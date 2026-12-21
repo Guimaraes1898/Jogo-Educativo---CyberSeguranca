@@ -6,8 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://dkxm4spr2c0pd" path="res://scenes/PostMortemScreen.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://cgf7st8px4x2v" path="res://scenes/CodexDrawer.tscn" id="5"]
 [ext_resource type="Script" uid="uid://b6vb3hpe5luai" path="res://scripts/ui/CastleBackdrop.gd" id="6"]
-[ext_resource type="Script" path="res://scripts/ui/CardThrow.gd" id="7"]
+[ext_resource type="Script" uid="uid://dxqrko8jqv4yr" path="res://scripts/ui/CardThrow.gd" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/Tutorial.tscn" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="Hud"]
+bg_color = Color(0.015, 0.035, 0.07, 0.72)
+border_width_bottom = 1
+border_color = Color(0.28, 0.76, 0.78, 0.65)
 
 [sub_resource type="StyleBoxFlat" id="VidaEmpresaFundo"]
 bg_color = Color(0.01, 0.06, 0.1, 0.98)
@@ -41,11 +46,6 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Hud"]
-bg_color = Color(0.015, 0.035, 0.07, 0.72)
-border_width_bottom = 1
-border_color = Color(0.28, 0.76, 0.78, 0.65)
 
 [sub_resource type="StyleBoxFlat" id="BotaoHUD"]
 bg_color = Color(0.035, 0.095, 0.16, 0.96)
@@ -129,7 +129,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3")
 
-[node name="RetratoInvasor" type="Control" parent="AreaCenica"]
+[node name="RetratoInvasor" type="Control" parent="AreaCenica" unique_id=1849869347]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.8
@@ -142,7 +142,7 @@ mouse_filter = 2
 script = ExtResource("3")
 invasor = true
 
-[node name="CartaLancada" type="Control" parent="."]
+[node name="CartaLancada" type="Control" parent="." unique_id=1828926179]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -154,17 +154,17 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7")
 
-[node name="StatusChefe" type="Label" parent="."]
+[node name="StatusChefe" type="Label" parent="." unique_id=506012792]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.52
-anchor_top = 0.10
+anchor_top = 0.1
 anchor_right = 0.99
 anchor_bottom = 0.14
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.92, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.01, 0.04, 1)
 theme_override_constants/outline_size = 4
@@ -213,9 +213,10 @@ theme_override_font_sizes/font_size = 11
 text = "Intenção oculta"
 vertical_alignment = 1
 
-[node name="Energia" type="Label" parent="Hud/Linhas"]
+[node name="Energia" type="Label" parent="Hud/Linhas" unique_id=853252276]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.57
 anchor_right = 0.77
 offset_top = 2.0
@@ -226,7 +227,6 @@ theme_override_font_sizes/font_size = 18
 text = "ENERGIA 4 / 4"
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
 
 [node name="BarraIntegridade" type="ProgressBar" parent="Hud/Linhas" unique_id=608615576]
 unique_name_in_owner = true
@@ -237,20 +237,20 @@ anchor_right = 0.99
 offset_top = 5.0
 offset_bottom = 29.0
 grow_horizontal = 2
-value = 100.0
-show_percentage = false
 theme_override_styles/background = SubResource("VidaEmpresaFundo")
 theme_override_styles/fill = SubResource("VidaEmpresaPreenchimento")
+value = 100.0
+show_percentage = false
 
-[node name="VidaEmpresa" type="Label" parent="Hud/Linhas"]
+[node name="VidaEmpresa" type="Label" parent="Hud/Linhas" unique_id=959039700]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.78
 anchor_right = 0.99
 offset_top = 5.0
 offset_bottom = 29.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0.02, 0.04, 1)
 theme_override_constants/outline_size = 3
@@ -319,9 +319,10 @@ theme_override_font_sizes/font_size = 10
 text = "VEREDITO: —"
 vertical_alignment = 1
 
-[node name="BarraInvasor" type="ProgressBar" parent="Hud/Linhas"]
+[node name="BarraInvasor" type="ProgressBar" parent="Hud/Linhas" unique_id=830234401]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.78
 anchor_top = 0.55
 anchor_right = 0.99
@@ -329,22 +330,22 @@ anchor_bottom = 0.95
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_styles/background = SubResource("VidaInvasorFundo")
+theme_override_styles/fill = SubResource("VidaInvasorPreenchimento")
 max_value = 15.0
 value = 15.0
 show_percentage = false
-theme_override_styles/background = SubResource("VidaInvasorFundo")
-theme_override_styles/fill = SubResource("VidaInvasorPreenchimento")
 
-[node name="VidaInvasor" type="Label" parent="Hud/Linhas"]
+[node name="VidaInvasor" type="Label" parent="Hud/Linhas" unique_id=737347061]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.78
 anchor_top = 0.55
 anchor_right = 0.99
 anchor_bottom = 0.95
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 13
 text = "INVASOR 15 / 15"
@@ -419,7 +420,7 @@ theme_override_styles/pressed = SubResource("BotaoHUD")
 theme_override_styles/hover = SubResource("BotaoHUDHover")
 text = "Detalhes"
 
-[node name="AbrirTutorial" type="Button" parent="Rodape/Acoes"]
+[node name="AbrirTutorial" type="Button" parent="Rodape/Acoes" unique_id=1998915664]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
@@ -459,21 +460,20 @@ theme_override_styles/pressed = SubResource("BotaoHUD")
 theme_override_styles/hover = SubResource("BotaoHUDHover")
 text = "Mapa"
 
-[node name="Mensagens" type="VBoxContainer" parent="Rodape/Acoes"]
+[node name="Mensagens" type="VBoxContainer" parent="Rodape/Acoes" unique_id=270715821]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
 theme_override_constants/separation = 0
 
-[node name="Orientacao" type="Label" parent="Rodape/Acoes/Mensagens"]
+[node name="Orientacao" type="Label" parent="Rodape/Acoes/Mensagens" unique_id=63238877]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 12
 text = "Hikari: Cada escolha protege pessoas."
 autowrap_mode = 3
-max_lines_visible = 2
 text_overrun_behavior = 3
+max_lines_visible = 2
 
 [node name="Salvamento" type="Label" parent="Rodape/Acoes/Mensagens" unique_id=1452464876]
 unique_name_in_owner = true
@@ -547,10 +547,12 @@ layout_mode = 1
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Tutorial" parent="." instance=ExtResource("8")]
+[node name="Tutorial" parent="." unique_id=23330604 instance=ExtResource("8")]
 unique_name_in_owner = true
-layout_mode = 1
 z_index = 20
+layout_mode = 1
+offset_left = -21.0
+offset_right = -21.0
 
 [node name="AvisoErro" type="AcceptDialog" parent="." unique_id=26002426]
 unique_name_in_owner = true

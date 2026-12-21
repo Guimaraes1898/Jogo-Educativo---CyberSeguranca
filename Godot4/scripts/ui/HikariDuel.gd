@@ -1,6 +1,7 @@
 extends Control
 
 const HIKARI = preload("res://assets/personagens/hikari_cyber_samurai.png")
+const NEXO = preload("res://assets/personagens/nexo_cyber_samurai.png")
 const INVASORES: Array[Texture2D] = [
 	preload("res://assets/personagens/invasor_01.png"),
 	preload("res://assets/personagens/invasor_02.png"),
@@ -88,7 +89,9 @@ func _finalizar_ataque() -> void:
 
 
 func _draw() -> void:
-	var textura: Texture2D = INVASORES[indice_invasor] if invasor else HIKARI
+	var textura: Texture2D = HIKARI
+	if invasor:
+		textura = NEXO if chefe else INVASORES[indice_invasor]
 	if invasor and chefe:
 		var centro := Vector2(size.x * 0.5, size.y * 0.43)
 		var raio := minf(size.x, size.y) * 0.4

@@ -1,0 +1,52 @@
+name: Publish Godot Web to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Godot4/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          include-templates: true
+
+      - uses: actions/configure-pages@v5
+
+      - name: Import Godot resources
+        run: godot --headless --editor --path Godot4 --import
+
+      - name: Export Web build
+        run: |
+          mkdir -p site
+          godot --headless --path Godot4 --export-release "Jogo Educacional - CyberSegurança" "$GITHUB_WORKSPACE/site/index.html"
+          test -s site/index.html
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

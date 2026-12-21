@@ -11,12 +11,16 @@ dependências externas.
 
 As ilustrações geradas ficam em `assets/personagens/`: `hikari_cyber_samurai.png`
 é usada na arena e no mapa; `invasor_01.png` a `invasor_05.png` alternam na
-arena. A escolha depende do turno e do número de atos concluídos, sem revelar
-a ameaça e sem mudar as regras; ao retomar um save, a aparência é restaurada.
+arena. Nexo usa a ilustração própria `nexo_cyber_samurai.png` no ato final.
+A escolha dos invasores comuns depende do turno e do número de atos concluídos,
+sem revelar a ameaça e sem mudar as regras; ao retomar um save, a aparência é
+restaurada.
 Para substituir as artes, mantenha PNGs transparentes de corpo inteiro nesses
 caminhos. `HikariDuel.gd` ajusta a escala e mantém as animações dos personagens.
 Os fundos `assets/arte/mapa.png`, `arena.png` e `cartas.png` podem ser trocados
-por ilustrações de mesma função. O mapa preserva o caminho interativo; na arena,
+por ilustrações de mesma função. Para substituir Nexo, mantenha PNG transparente
+de corpo inteiro em `assets/personagens/nexo_cyber_samurai.png`. O mapa preserva
+o caminho interativo; na arena,
 os indicadores e golpes são desenhados por cima do cenário. As cartas combinam
 o fundo com ícones próprios de cada controle de segurança.
 
@@ -50,6 +54,18 @@ o fundo com ícones próprios de cada controle de segurança.
    ato, leia o final da campanha.
 6. O botão **Codex** mostra conceitos desbloqueados por cartas, crises e
    cicatrizes. Use **Salvar** ou confie no salvamento automático.
+
+## Jogar no navegador
+
+O workflow `.github/workflows/deploy-pages.yml` exporta o projeto para Web
+com Godot 4.8 e publica o resultado no GitHub Pages quando há alterações em
+`Godot4/` na branch `main`. O preset Web usa exportação sem threads, que não
+depende de cabeçalhos especiais do servidor.
+
+Na primeira publicação, abra **Settings → Pages** no repositório e selecione
+**GitHub Actions** como fonte. Depois que o workflow terminar com sucesso, o
+jogo estará disponível em
+`https://guimaraes1898.github.io/Jogo-Educativo---CyberSeguranca/`.
 
 ## Roteiro rápido: duelo e transição
 
