@@ -57,6 +57,9 @@ o fundo com ícones próprios de cada controle de segurança.
 6. O botão **Codex** mostra conceitos desbloqueados por cartas, crises e
    cicatrizes. Cada conceito inclui uma pergunta de revisão e uma aplicação
    revelável. Use **Salvar** ou confie no salvamento automático.
+7. Ao derrotar Nexo e terminar o confronto com integridade acima de zero, você
+   conclui a campanha e recebe o **Troféu Guardião da Rede**, acompanhado de uma
+   mensagem que reconhece a importância de profissionais de cibersegurança.
 
 ## Jogar no navegador
 

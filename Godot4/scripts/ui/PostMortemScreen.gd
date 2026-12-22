@@ -11,6 +11,7 @@ signal voltar_inicio
 @onready var feedback_reflexao: Label = %FeedbackReflexao
 @onready var upgrades: RichTextLabel = %Upgrades
 @onready var continuar: Button = %ProximoAto
+@onready var premio_vitoria: PanelContainer = %PremioVitoria
 
 var _opcoes_reflexao: Array = []
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 
 
 func apresentar(texto: String, pode_avancar: bool) -> void:
+	premio_vitoria.hide()
 	resumo.text = texto
 	upgrades.text = "CONTROLES APLICADOS\n\nOs controles de segurança usados neste ato aparecem aqui."
 	resumo_aprendizado.text = ""
@@ -38,6 +40,7 @@ func apresentar(texto: String, pode_avancar: bool) -> void:
 
 
 func apresentar_dados(dados: Dictionary) -> void:
+	premio_vitoria.visible = bool(dados.get("trofeu_conquistado", false))
 	var linhas: Array[String] = [
 		"[b]MISSION DEBRIEF — %s[/b]" % dados["nome"],
 		"Turnos enfrentados: %d   |   Integridade: %d   |   Disponibilidade: %d" % [

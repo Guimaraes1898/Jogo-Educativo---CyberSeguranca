@@ -1074,14 +1074,18 @@ func _final_campanha() -> Dictionary:
 	var final := "Defesa sólida: Hikari fortaleceu os serviços e protegeu a confiança das pessoas."
 	var ultimo: Dictionary = _estado["duelos"][-1]
 	var chefe: Dictionary = _ato_por_id(ultimo["ato_id"]).get("chefe", {})
-	if not chefe.is_empty() and int(ultimo["vida_inimigo"]) > 0:
+	var venceu := not chefe.is_empty() and int(ultimo["vida_inimigo"]) <= 0 \
+		and int(ultimo["integridade"]) > 0
+	if not venceu and not chefe.is_empty() and int(ultimo["vida_inimigo"]) > 0:
 		final = "Nexo resistiu: a equipe precisa reconstruir suas defesas antes que a Sombra volte a avançar."
+	elif not venceu:
+		final = "A defesa não resistiu ao confronto final: a equipe precisará reconstruir os serviços e se preparar para uma nova tentativa."
 	elif perdas > 0 or int(_estado["divida"]) >= 8:
 		final = "Incidente grave: a equipe precisará reconstruir serviços e enfrentar as cicatrizes acumuladas."
 	elif int(_estado["divida"]) >= 4 or int(_estado["reputacao"]) < 75:
 		final = "Vitória com desgaste: os serviços resistiram, mas a equipe ainda enfrenta custos e riscos."
 	return {"texto": final, "divida": _estado["divida"], "alertas": _estado["alertas_ignorados"],
-		"reputacao": _estado["reputacao"], "duelos": _estado["duelos"].size()}
+		"reputacao": _estado["reputacao"], "duelos": _estado["duelos"].size(), "vitoria": venceu}
 
 
 func reabrir_post_mortem(indice: int) -> Error:
@@ -1141,6 +1145,9 @@ func _criar_post_mortem(resumo: Dictionary) -> Dictionary:
 		if a["dano"] == b["dano"]:
 			return a["origem"] < b["origem"]
 		return a["dano"] > b["dano"])
+	var campanha_final: Dictionary = _final_campanha() if _estado["duelos"].size() == _atos.size() else {}
+	var trofeu_conquistado := not campanha_final.is_empty() and bool(campanha_final["vitoria"]) \
+		and resumo["ato_id"] == _estado["duelos"][-1]["ato_id"]
 	return {
 		"ato_id": resumo["ato_id"], "nome": _ato_por_id(resumo["ato_id"])["nome"],
 		"turnos": resumo["historico"].size(), "integridade": resumo["integridade"],
@@ -1152,7 +1159,7 @@ func _criar_post_mortem(resumo: Dictionary) -> Dictionary:
 		"meta": _ato_por_id(resumo["ato_id"])["meta"],
 		"aprendizado": _criar_aprendizado(resumo, falhas),
 		"tem_proximo_ato": _estado["duelo"] == null and _estado["duelos"].size() < _atos.size(),
-		"final_campanha": _final_campanha() if _estado["duelos"].size() == _atos.size() else {}
+		"final_campanha": campanha_final, "trofeu_conquistado": trofeu_conquistado
 	}
 
 

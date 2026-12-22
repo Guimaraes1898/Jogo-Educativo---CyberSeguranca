@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dkxm4spr2c0pd"]
 
 [ext_resource type="Script" uid="uid://b6ky2wyt6netx" path="res://scripts/ui/PostMortemScreen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/TrophyIcon.gd" id="2"]
 
 [sub_resource type="StyleBoxFlat" id="Painel"]
 bg_color = Color(0.025, 0.05, 0.095, 0.94)
@@ -50,6 +51,18 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="PremioVitoria"]
+bg_color = Color(0.12, 0.095, 0.035, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.72, 0.28, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="PostMortemScreen" type="Control" unique_id=1069320553]
 visible = false
 layout_mode = 3
@@ -92,6 +105,49 @@ theme_override_constants/margin_bottom = 22
 [node name="Conteudo" type="VBoxContainer" parent="Centro/Painel/Margem" unique_id=1978786981]
 layout_mode = 2
 theme_override_constants/separation = 14
+
+[node name="PremioVitoria" type="PanelContainer" parent="Centro/Painel/Margem/Conteudo"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PremioVitoria")
+
+[node name="MargemPremio" type="MarginContainer" parent="Centro/Painel/Margem/Conteudo/PremioVitoria"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="ConteudoPremio" type="HBoxContainer" parent="Centro/Painel/Margem/Conteudo/PremioVitoria/MargemPremio"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="IconeTrofeu" type="Control" parent="Centro/Painel/Margem/Conteudo/PremioVitoria/MargemPremio/ConteudoPremio"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="TextoPremio" type="VBoxContainer" parent="Centro/Painel/Margem/Conteudo/PremioVitoria/MargemPremio/ConteudoPremio"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="TituloPremio" type="Label" parent="Centro/Painel/Margem/Conteudo/PremioVitoria/MargemPremio/ConteudoPremio/TextoPremio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.39, 1)
+theme_override_font_sizes/font_size = 20
+text = "TROFÉU CONQUISTADO · GUARDIÃO DA REDE"
+
+[node name="MensagemPremio" type="Label" parent="Centro/Painel/Margem/Conteudo/PremioVitoria/MargemPremio/ConteudoPremio/TextoPremio"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "Parabéns por vencer Nexo! Profissionais de cibersegurança são essenciais para proteger pessoas, serviços e a confiança no mundo digital. Seu compromisso em aprender e colaborar faz diferença — a área precisa de você."
+autowrap_mode = 2
 
 [node name="Colunas" type="HBoxContainer" parent="Centro/Painel/Margem/Conteudo"]
 layout_mode = 2

@@ -126,7 +126,26 @@ func _executar() -> void:
 	_verificar(estado.salvar_campanha(parcial) == OK and estado.carregar_campanha(parcial) == OK,
 		"save aceita chefe derrotado antes do último turno")
 	_verificar(estado.concluir_ato() == OK and final.get("duelos", 0) == 5
-		and final["texto"].contains("Defesa sólida"), "vitória conclui campanha")
+		and final["texto"].contains("Defesa sólida") and final["vitoria"],
+		"vitória conclui campanha e libera condição de conquista")
+	var integridade_vitoriosa: int = estado._estado["duelos"][-1]["integridade"]
+	estado._estado["duelos"][-1]["integridade"] = 0
+	_verificar(not estado._final_campanha()["vitoria"],
+		"integridade zerada no confronto final impede a conquista")
+	estado._estado["duelos"][-1]["integridade"] = integridade_vitoriosa
+	var tela_pos_mortem = load("res://scenes/PostMortemScreen.tscn").instantiate()
+	root.add_child(tela_pos_mortem)
+	await process_frame
+	var relatorio_final: Dictionary = estado._criar_post_mortem(estado._estado["duelos"][-1])
+	tela_pos_mortem.apresentar_dados(relatorio_final)
+	_verificar(relatorio_final["trofeu_conquistado"]
+		and tela_pos_mortem.get_node("%PremioVitoria").visible
+		and tela_pos_mortem.get_node("%MensagemPremio").text.contains("cibersegurança"),
+		"relatório final de vitória exibe troféu e mensagem")
+	tela_pos_mortem.apresentar_dados(estado._criar_post_mortem(estado._estado["duelos"][0]))
+	_verificar(not tela_pos_mortem.get_node("%PremioVitoria").visible,
+		"relatórios de atos anteriores não repetem o troféu")
+	tela_pos_mortem.queue_free()
 	arena.queue_free()
 
 	_verificar(estado.carregar_campanha(caminho) == OK and estado.iniciar_proximo_ato() == OK,
@@ -161,6 +180,7 @@ func _executar() -> void:
 	_verificar(estado.obter_estado()["duelo"]["vida_inimigo"] == 36
 		and estado.concluir_ato() == OK and final["texto"].contains("Nexo resistiu"),
 		"chefe não derrotado produz desfecho de derrota")
+	_verificar(not final["vitoria"], "derrota não libera a conquista")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(parcial))
 	if falhas == 0:
