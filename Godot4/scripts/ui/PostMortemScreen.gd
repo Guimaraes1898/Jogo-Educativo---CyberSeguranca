@@ -4,18 +4,34 @@ signal proximo_ato
 signal voltar_inicio
 
 @onready var resumo: RichTextLabel = %Resumo
+@onready var resumo_aprendizado: RichTextLabel = %ResumoAprendizado
+@onready var pergunta_reflexao: Label = %PerguntaReflexao
+@onready var opcao_a: Button = %OpcaoReflexaoA
+@onready var opcao_b: Button = %OpcaoReflexaoB
+@onready var feedback_reflexao: Label = %FeedbackReflexao
 @onready var upgrades: RichTextLabel = %Upgrades
 @onready var continuar: Button = %ProximoAto
+
+var _opcoes_reflexao: Array = []
 
 
 func _ready() -> void:
 	continuar.pressed.connect(func() -> void: proximo_ato.emit())
 	%VoltarInicio.pressed.connect(func() -> void: voltar_inicio.emit())
+	opcao_a.pressed.connect(_responder_reflexao.bind(0))
+	opcao_b.pressed.connect(_responder_reflexao.bind(1))
 
 
 func apresentar(texto: String, pode_avancar: bool) -> void:
 	resumo.text = texto
 	upgrades.text = "CONTROLES APLICADOS\n\nOs controles de segurança usados neste ato aparecem aqui."
+	resumo_aprendizado.text = ""
+	pergunta_reflexao.text = ""
+	opcao_a.disabled = true
+	opcao_b.disabled = true
+	_opcoes_reflexao.clear()
+	feedback_reflexao.text = ""
+	feedback_reflexao.remove_theme_color_override("font_color")
 	continuar.visible = pode_avancar
 	%VoltarInicio.visible = not pode_avancar
 	show()
@@ -53,6 +69,8 @@ func apresentar_dados(dados: Dictionary) -> void:
 		linhas.append("Nenhuma crise exigiu uma decisão.")
 	for decisao in dados["decisoes"]:
 		linhas.append("• %s: %s" % [decisao["titulo"], decisao["texto"]])
+		if decisao.has("aprendizado"):
+			linhas.append("  Na prática: " + decisao["aprendizado"])
 		var efeitos: Array[String] = []
 		for chave in decisao["efeitos"]:
 			efeitos.append("%s: %+d" % [chave.capitalize(), int(decisao["efeitos"][chave])])
@@ -66,9 +84,37 @@ func apresentar_dados(dados: Dictionary) -> void:
 	resumo.text = "\n".join(linhas)
 	var cartas_usadas: Array = dados.get("cartas_usadas", [])
 	_render_upgrades(cartas_usadas)
+	_apresentar_aprendizado(dados.get("aprendizado", {}))
 	continuar.visible = dados["tem_proximo_ato"]
 	%VoltarInicio.visible = not dados["tem_proximo_ato"]
 	show()
+
+
+func _apresentar_aprendizado(aprendizado: Dictionary) -> void:
+	_opcoes_reflexao = aprendizado.get("opcoes", []).duplicate(true)
+	resumo_aprendizado.text = "[b]PONTO FORTE / SINAL POSITIVO[/b]\n%s\n\n[b]PONTO A FORTALECER[/b]\n%s\n\n[b]PRÓXIMA AÇÃO NO MUNDO REAL[/b]\n%s" % [
+		aprendizado.get("acerto", "Revise as decisões registradas."),
+		aprendizado.get("ponto_atencao", "Compare riscos e controles."),
+		aprendizado.get("acao_pratica", "Converse com a equipe sobre uma ação preventiva.")]
+	pergunta_reflexao.text = "REFLEXÃO · " + str(aprendizado.get("pergunta", "Qual decisão você revisaria?"))
+	opcao_a.disabled = _opcoes_reflexao.size() < 2
+	opcao_b.disabled = _opcoes_reflexao.size() < 2
+	if _opcoes_reflexao.size() >= 2:
+		opcao_a.text = _opcoes_reflexao[0]["texto"]
+		opcao_b.text = _opcoes_reflexao[1]["texto"]
+	feedback_reflexao.text = "Sem nota: escolha para ver a explicação."
+	feedback_reflexao.add_theme_color_override("font_color", Color("9bb2c9"))
+
+
+func _responder_reflexao(indice: int) -> void:
+	if indice < 0 or indice >= _opcoes_reflexao.size():
+		return
+	var opcao: Dictionary = _opcoes_reflexao[indice]
+	var correta := bool(opcao["correta"])
+	feedback_reflexao.text = "%s · %s" % [
+		"BOA ANÁLISE" if correta else "REVEJA A SITUAÇÃO", opcao["feedback"]]
+	feedback_reflexao.add_theme_color_override("font_color",
+		Color("71e4b5") if correta else Color("ffcd82"))
 
 
 func _render_upgrades(ids: Array) -> void:

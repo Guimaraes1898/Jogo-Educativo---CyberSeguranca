@@ -1,17 +1,65 @@
 {
   "versao": 1,
   "crises": [
-    {"id":"geral","titulo":"Crise de segurança","descricao":"A contenção afeta o serviço; adiar mantém a exposição.","codex":["tradeoff","resposta"],"opcoes":[
-      {"id":"conter","texto":"Isolar componentes: interrompe serviços e exige trabalho.","efeitos":{"integridade":0,"energia":-1,"divida":0,"alertas_ignorados":0,"disponibilidade":-15,"reputacao":-3}},
-      {"id":"adiar","texto":"Continuar operando: preserva serviços, mas prolonga a exposição.","efeitos":{"integridade":-8,"energia":0,"divida":1,"alertas_ignorados":1,"disponibilidade":0,"reputacao":-10}}
-    ]},
-    {"id":"chave_vazada","titulo":"Chave de API vazada","descricao":"A equipe precisa decidir como interromper a exposição da chave.","codex":["tradeoff","segredos"],"opcoes":[
-      {"id":"revogar","texto":"Revogar já: interrompe integrações de parceiros.","efeitos":{"integridade":0,"energia":-1,"divida":0,"alertas_ignorados":0,"disponibilidade":-15,"reputacao":-3}},
-      {"id":"rotacao_gradual","texto":"Rotacionar aos poucos: preserva integrações, mas mantém exposição.","efeitos":{"integridade":-8,"energia":0,"divida":1,"alertas_ignorados":1,"disponibilidade":0,"reputacao":-10}}
-    ]},
-    {"id":"checkout","titulo":"Checkout sob suspeita","descricao":"Isolar o banco interrompe vendas; manter o checkout ativo prolonga o risco.","codex":["tradeoff","resposta"],"opcoes":[
-      {"id":"isolar","texto":"Isolar o banco por duas horas para conter a exposição.","efeitos":{"integridade":0,"energia":-2,"divida":0,"alertas_ignorados":0,"disponibilidade":-20,"reputacao":-4}},
-      {"id":"manter","texto":"Manter vendas enquanto investiga, aceitando mais exposição.","efeitos":{"integridade":-10,"energia":-1,"divida":1,"alertas_ignorados":1,"disponibilidade":0,"reputacao":-12}}
-    ]}
+    {
+      "id": "geral",
+      "titulo": "Crise de segurança",
+      "descricao": "A equipe precisa equilibrar contenção, continuidade e exposição. Compare os impactos imediatos e o que ainda precisará ser monitorado.",
+      "codex": ["tradeoff", "resposta"],
+      "opcoes": [
+        {
+          "id": "conter",
+          "texto": "Isolar componentes: interrompe serviços e exige trabalho.",
+          "aprendizado": "Reduz a exposição mais cedo, mas pode interromper partes do serviço. Avalie dependências, comunique o impacto e planeje uma reabertura segura.",
+          "efeitos": {"integridade": 0, "energia": -1, "divida": 0, "alertas_ignorados": 0, "disponibilidade": -15, "reputacao": -3}
+        },
+        {
+          "id": "adiar",
+          "texto": "Continuar operando: preserva serviços, mas prolonga a exposição.",
+          "aprendizado": "Preserva a capacidade no curto prazo, mas prolonga a exposição. Só considere isso com mitigação temporária, responsável definido e prazo de reavaliação.",
+          "efeitos": {"integridade": -8, "energia": 0, "divida": 1, "alertas_ignorados": 1, "disponibilidade": 0, "reputacao": -10}
+        }
+      ]
+    },
+    {
+      "id": "chave_vazada",
+      "titulo": "Chave de API vazada",
+      "descricao": "A equipe precisa interromper a exposição sem perder de vista as integrações que dependem da chave.",
+      "codex": ["tradeoff", "segredos"],
+      "opcoes": [
+        {
+          "id": "revogar",
+          "texto": "Revogar já: interrompe integrações de parceiros.",
+          "aprendizado": "Revogar limita o uso da chave exposta. Coordene a substituição com os parceiros e verifique registros para entender o alcance.",
+          "efeitos": {"integridade": 0, "energia": -1, "divida": 0, "alertas_ignorados": 0, "disponibilidade": -15, "reputacao": -3}
+        },
+        {
+          "id": "rotacao_gradual",
+          "texto": "Rotacionar aos poucos: preserva integrações, mas mantém exposição.",
+          "aprendizado": "A transição gradual pode reduzir interrupções, mas mantém uma janela de exposição. Defina prazo curto, monitore uso e tenha um critério para revogação imediata.",
+          "efeitos": {"integridade": -8, "energia": 0, "divida": 1, "alertas_ignorados": 1, "disponibilidade": 0, "reputacao": -10}
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "titulo": "Checkout sob suspeita",
+      "descricao": "Isolar o banco interrompe vendas; manter o checkout ativo prolonga o risco. Considere alcance, mitigação e impacto para clientes.",
+      "codex": ["tradeoff", "resposta"],
+      "opcoes": [
+        {
+          "id": "isolar",
+          "texto": "Isolar o banco por duas horas para conter a exposição.",
+          "aprendizado": "O isolamento pode limitar o alcance do incidente, mas interrompe vendas. Avise as pessoas afetadas, preserve evidências e defina como validar a retomada.",
+          "efeitos": {"integridade": 0, "energia": -2, "divida": 0, "alertas_ignorados": 0, "disponibilidade": -20, "reputacao": -4}
+        },
+        {
+          "id": "manter",
+          "texto": "Manter vendas enquanto investiga, aceitando mais exposição.",
+          "aprendizado": "Manter o serviço evita uma interrupção imediata, mas exige uma mitigação verificável e acompanhamento contínuo. Reavalie rapidamente se o alcance aumentar.",
+          "efeitos": {"integridade": -10, "energia": -1, "divida": 1, "alertas_ignorados": 1, "disponibilidade": 0, "reputacao": -12}
+        }
+      ]
+    }
   ]
 }

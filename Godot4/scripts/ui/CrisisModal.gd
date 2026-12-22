@@ -18,9 +18,11 @@ func apresentar(crise: Dictionary) -> void:
 		var efeitos: Array[String] = []
 		for metrica in opcao["efeitos"]:
 			efeitos.append("%s: %+d" % [metrica.capitalize(), int(opcao["efeitos"][metrica])])
-		botao.text = "%s\n%s\nEnergia afeta a próxima rodada, se houver." % [opcao["texto"], " | ".join(efeitos)]
+		botao.text = "%s\nImpactos: %s\nNa prática: %s\nEnergia afeta a próxima rodada, se houver." % [
+			opcao["texto"], " | ".join(efeitos), opcao["aprendizado"]]
 		botao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		botao.custom_minimum_size = Vector2(0, 76)
+		botao.custom_minimum_size = Vector2(0, 118)
+		botao.add_theme_font_size_override("font_size", 16)
 		botao.pressed.connect(_selecionar.bind(opcao["id"]))
 		opcoes.add_child(botao)
 	show()

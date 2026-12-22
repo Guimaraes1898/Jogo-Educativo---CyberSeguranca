@@ -31,6 +31,9 @@ jobs:
       - name: Import Godot resources
         run: godot --headless --editor --path Godot4 --import
 
+      - name: Run campaign learning tests
+        run: godot --headless --path Godot4 --script res://tests/test_campaign.gd
+
       - name: Export Web build
         run: |
           mkdir -p site

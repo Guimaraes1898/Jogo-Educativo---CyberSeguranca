@@ -68,14 +68,52 @@ func _executar() -> void:
 	_rodada(estado, ["resposta_rapida"])
 	_verificar(estado.obter_estado()["duelo"]["fase"] == "crise", "crise da chave")
 	_verificar(estado.salvar_campanha(caminho) == OK and estado.carregar_campanha(caminho) == OK, "retomar crise")
+	var modal_crise = tabuleiro.get_node("%CrisisModal")
+	var opcoes_crise = modal_crise.get_node("Centro/Painel/Margem/Conteudo/Opcoes")
+	_verificar(modal_crise.visible and opcoes_crise.get_child(0).text.contains("Na prática:"),
+		"decisão de crise exibe trade-off educativo")
 	_verificar(estado.resolver_crise("revogar") == OK, "revogar chave")
 	_verificar(estado.obter_estado()["duelo"]["pontos"] == 3, "energia da crise afeta próxima rodada")
-	tabuleiro.get_node("%CrisisModal").hide()
+	modal_crise.hide()
 	_rodada(estado, ["filtro"])
 	_rodada(estado, ["mfa_defesa"])
 	_verificar(estado.concluir_ato() == OK, "concluir ato 1")
 	_verificar(relatorio["tem_proximo_ato"] and relatorio["decisoes"].size() == 1, "post-mortem do ato 1")
+	_verificar(relatorio.has("aprendizado") and not relatorio["aprendizado"]["acao_pratica"].is_empty(),
+		"post-mortem inclui ação prática")
+	_verificar(not relatorio["decisoes"][0].get("aprendizado", "").is_empty(),
+		"debrief explica o trade-off da crise")
+	var aplicacao_em_veredito := false
+	for evento in relatorio["eventos"]:
+		for veredito in evento.get("vereditos", []):
+			if veredito["etapa"] == "carta" and not veredito.get("aplicacao_real", "").is_empty():
+				aplicacao_em_veredito = true
+	_verificar(aplicacao_em_veredito, "veredito de carta conecta efeito e prática real")
 	_verificar(tabuleiro.get_node("%PostMortem").visible, "tela de post-mortem")
+	var post_mortem = tabuleiro.get_node("%PostMortem")
+	var opcoes_reflexao: Array = relatorio["aprendizado"]["opcoes"]
+	var indice_correto := 0 if opcoes_reflexao[0]["correta"] else 1
+	var indice_incorreto := 1 - indice_correto
+	var botoes_reflexao: Array = [
+		post_mortem.get_node("%OpcaoReflexaoA"),
+		post_mortem.get_node("%OpcaoReflexaoB")
+	]
+	botoes_reflexao[indice_incorreto].emit_signal("pressed")
+	_verificar(post_mortem.get_node("%FeedbackReflexao").text.begins_with("REVEJA A SITUAÇÃO"),
+		"resposta incorreta recebe explicação sem penalidade")
+	botoes_reflexao[indice_correto].emit_signal("pressed")
+	_verificar(post_mortem.get_node("%FeedbackReflexao").text.begins_with("BOA ANÁLISE"),
+		"resposta recomendada recebe feedback educativo")
+	var codex = tabuleiro.get_node("%CodexDrawer")
+	codex.apresentar(estado.obter_codex())
+	var pergunta_codex: Label = codex.get_node("%PerguntaRevisao")
+	var pergunta_inicial := pergunta_codex.text
+	codex.get_node("%RevelarResposta").emit_signal("pressed")
+	_verificar(codex.get_node("%RespostaRevisao").visible,
+		"Codex permite revelar aplicação de conceito")
+	codex.get_node("%ProximoConceito").emit_signal("pressed")
+	_verificar(pergunta_codex.text != pergunta_inicial,
+		"Codex permite revisar o próximo conceito")
 	_verificar(estado.salvar_campanha(caminho) == OK and estado.carregar_campanha(caminho) == OK, "retomar entre atos")
 	_verificar(estado.iniciar_proximo_ato() == OK, "iniciar ato 2")
 	_verificar(estado.obter_estado()["duelo"]["ato_id"] == "ecommerce_pico", "transição ao ato 2")

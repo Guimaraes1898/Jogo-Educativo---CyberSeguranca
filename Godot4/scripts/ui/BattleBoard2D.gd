@@ -348,7 +348,11 @@ func _mostrar_veredito(verdict: Dictionary) -> void:
 	var rating: String = verdict["rating"]
 	var deltas: Dictionary = verdict["deltas"]
 	var estado: Dictionary = GameState.obter_estado()
-	if estado["duelo"] != null and (not estado["duelos"].is_empty()
+	var explicacao_real := str(verdict.get("aplicacao_real", ""))
+	if not explicacao_real.is_empty():
+		orientacao.text = "Na prática: " + explicacao_real
+		orientacao.tooltip_text = explicacao_real
+	elif estado["duelo"] != null and (not estado["duelos"].is_empty()
 			or int(estado["duelo"]["indice"]) > 1):
 		orientacao.text = reacoes[rating]
 		orientacao.tooltip_text = orientacao.text
@@ -363,9 +367,10 @@ func _mostrar_veredito(verdict: Dictionary) -> void:
 	selo_veredito.scale = Vector2(1.12, 1.12)
 	_animacao_selo = create_tween()
 	_animacao_selo.tween_property(selo_veredito, "scale", Vector2.ONE, 0.22)
-	detalhe_veredito.text = "%s  Integridade %+d | Energia %+d | Dívida %+d\n%s  Dica: %s" % [
+	var linha_aplicacao := "\nNa prática: " + explicacao_real if not explicacao_real.is_empty() else ""
+	detalhe_veredito.text = "%s  Integridade %+d | Energia %+d | Dívida %+d\n%s  Dica: %s%s" % [
 		verdict["summary"], int(deltas["integridade"]), int(deltas["energia"]),
-		int(deltas["divida"]), reacoes[rating], verdict["tip"]]
+		int(deltas["divida"]), reacoes[rating], verdict["tip"], linha_aplicacao]
 	selo_veredito.tooltip_text = detalhe_veredito.text
 	_render_detalhes()
 
@@ -539,7 +544,9 @@ func _escolher_crise(id: String) -> void:
 	if GameState.resolver_crise(id) == OK:
 		modal_crise.hide()
 		var duelo: Dictionary = GameState.obter_estado()["duelo"]
-		feedback.text = "Decisão de crise: " + duelo["historico"][-1]["crise"]["texto"]
+		var decisao: Dictionary = duelo["historico"][-1]["crise"]
+		feedback.text = "Decisão de crise: %s\nAprendizado: %s" % [
+			decisao["texto"], decisao["aprendizado"]]
 		_render_detalhes()
 		_salvar()
 

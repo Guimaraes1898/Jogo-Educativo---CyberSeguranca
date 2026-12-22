@@ -134,6 +134,70 @@ scroll_active = true
 autowrap_mode = 2
 text = "Post-mortem"
 
+[node name="TituloAprendizado" type="Label" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "APRENDIZADO EM CAMPO"
+
+[node name="ResumoAprendizado" type="RichTextLabel" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.82, 0.9, 1, 1)
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+text = "O que funcionou, o que fortalecer e uma ação prática para levar adiante."
+
+[node name="PerguntaReflexao" type="Label" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+text = "REFLEXÃO"
+
+[node name="OpcoesReflexao" type="HBoxContainer" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OpcaoReflexaoA" type="Button" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief/OpcoesReflexao"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_styles/normal = SubResource("Botao")
+theme_override_styles/hover = SubResource("BotaoHover")
+theme_override_colors/font_color = Color(0.88, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+text = "Opção A"
+
+[node name="OpcaoReflexaoB" type="Button" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief/OpcoesReflexao"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_styles/normal = SubResource("Botao")
+theme_override_styles/hover = SubResource("BotaoHover")
+theme_override_colors/font_color = Color(0.88, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+text = "Opção B"
+
+[node name="FeedbackReflexao" type="Label" parent="Centro/Painel/Margem/Conteudo/Colunas/PainelDebrief/MargemDebrief/ConteudoDebrief"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.94, 0.83, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+text = "Sem nota: escolha para ver a explicação."
+
 [node name="PainelUpgrades" type="PanelContainer" parent="Centro/Painel/Margem/Conteudo/Colunas"]
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2

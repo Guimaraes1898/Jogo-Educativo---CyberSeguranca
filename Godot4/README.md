@@ -47,13 +47,16 @@ o fundo com ícones próprios de cada controle de segurança.
    indicada depende do alvo do ataque. Cartas indisponíveis
    continuam inspecionáveis. **Detalhes** reabre a última carta inspecionada
    e a situação geral do duelo para leitura com rolagem.
-5. Clique em **Enfrentar ataque**. Em uma crise, leia os efeitos e escolha
-   uma opção. Ao fim do ato, abra o post-mortem e volte ao mapa para entrar no
+5. Clique em **Enfrentar ataque**. Em uma crise, compare impactos e a explicação
+   **Na prática** antes de escolher; não há uma resposta universal. Ao fim do
+   ato, abra o post-mortem e responda à reflexão opcional, sem nota ou penalidade,
+   antes de voltar ao mapa para entrar no
    castelo seguinte. No primeiro duelo, Hikari orienta as escolhas no rodapé e
    comenta o dano e a redução reais do primeiro ataque. Depois do quinto
    ato, leia o final da campanha.
 6. O botão **Codex** mostra conceitos desbloqueados por cartas, crises e
-   cicatrizes. Use **Salvar** ou confie no salvamento automático.
+   cicatrizes. Cada conceito inclui uma pergunta de revisão e uma aplicação
+   revelável. Use **Salvar** ou confie no salvamento automático.
 
 ## Jogar no navegador
 
@@ -148,13 +151,16 @@ real é considerada depois do ataque. Os deltas de cada carta registram sua
 energia gasta; os do ataque não confundem a recarga automática com ganho da
 jogada. Na crise, energia registra a alteração efetiva da próxima rodada.
 O post-mortem preserva avaliações, falhas por dano e escolhas de crise.
-O selo do veredito aparece no HUD; seu texto, dica e os últimos acontecimentos
-também ficam no painel **Detalhes**.
+Cada veredito conecta a decisão a uma aplicação no mundo real; a prática aparece
+no rodapé e, com o resumo e a dica, no painel **Detalhes**.
 
 O post-mortem apresenta **MISSION DEBRIEF** e **SYSTEM UPGRADES** em painéis
 escuros lado a lado. O segundo lista as cartas/controles de segurança usados
 no ato, incluindo categoria Shift-Left, energia e redução quando aplicável;
 não representa compras ou regras novas.
+O debrief também destaca um ponto forte, um aspecto a fortalecer e uma ação
+prática para a equipe. A reflexão por ato oferece feedback explicativo sem nota
+e não bloqueia a campanha.
 
 Na resolução base de 1440×900, a área cênica sem HUD ocupa 72% da tela; com o
 painel lateral aberto, pelo menos 66% permanecem livres. Crises, Codex e

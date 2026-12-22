@@ -1,10 +1,166 @@
 {
   "versao": 1,
   "atos": [
-    {"id":"startup_aurora","nome":"Ato 1 — Startup de Pagamentos Aurora","contexto":"A Aurora prepara pagamentos para pequenos negócios sob pressão de lançamento.","fala":"Hikari: Mesmo um MVP precisa proteger as pessoas!","meta":"Proteger credenciais e entradas antes do lançamento.","ia":{"descricao":"Sombra começa com segredos e explora entradas, aumentando a pressão conforme as cicatrizes.","por_divida":2,"por_alerta":0,"maximo":10},"ameacas":["segredo_log","entrada_maliciosa","chave_vazada","arquivo_suspeito","conta_abusada"]},
-    {"id":"ecommerce_pico","nome":"Ato 2 — E-commerce sob Pico","contexto":"Uma loja virtual enfrenta muitos clientes enquanto atacantes abusam de contas e tráfego.","fala":"Hikari: Cada pedido representa alguém que confia em nós!","meta":"Conter abuso de contas e preservar a operação do checkout.","ia":{"descricao":"Sombra explora acesso e escala; dívida e alertas herdados ampliam seus ataques.","por_divida":2,"por_alerta":1,"maximo":10},"ameacas":["credenciais_reutilizadas","pico_abusivo","checkout_invadido","bots_login","sobrecarga_api"]},
-    {"id":"infra_critica","nome":"Ato 3 — Infraestrutura Crítica","contexto":"Uma operadora regulada depende de serviços conectados para atender comunidades.","fala":"Hikari: Segurança é cuidar de quem depende destes serviços!","meta":"Conter incidentes em cadeia e preservar a continuidade.","ia":{"descricao":"Sombra encadeia acesso, operação e segredos, aproveitando a dívida e alertas herdados.","por_divida":2,"por_alerta":1,"maximo":10},"ameacas":["acesso_fornecedor","movimento_lateral","integracao_exposta","operacao_suspeita","ataque_cadeia"]},
-    {"id":"rede_confianca","nome":"Ato 4 — Rede de Confiança","contexto":"Serviços de várias empresas dependem de fornecedores e atualizações compartilhadas. Hikari descobre sinais de uma coordenação por trás dos incidentes.","fala":"Hikari: Confiança também precisa ser verificada em cada conexão!","meta":"Proteger dependências, integrações e a continuidade da rede.","ia":{"descricao":"A Sombra explora dependências e conexões entre organizações.","por_divida":2,"por_alerta":1,"maximo":10},"ameacas":["pacote_suspeito","credencial_parceira","alerta_integracao","servico_dependente","onda_rede"]},
-    {"id":"nucleo_sombra","nome":"Ato 5 — Núcleo da Sombra","contexto":"No coração da rede, Nexo tenta converter decisões adiadas em uma falha que alcance todas as empresas.","fala":"Hikari: Não vamos proteger apenas um sistema, mas todas as pessoas que dependem deles!","meta":"Derrubar o escudo de Nexo com prevenção e neutralizá-lo antes que a integridade acabe.","ia":{"descricao":"Nexo mantém sua vitalidade entre turnos e usa um escudo contra equipes sem prevenção.","por_divida":2,"por_alerta":1,"maximo":10},"chefe":{"nome":"Nexo, o Arquiteto do Vazio","vida":36,"escudo":2},"ameacas":["nexo_rede","nexo_infeccao","nexo_armadilha","nexo_pressao","nexo_ruptura"]}
+    {
+      "id": "startup_aurora",
+      "nome": "Ato 1 — Startup de Pagamentos Aurora",
+      "contexto": "A Aurora prepara pagamentos para pequenos negócios sob pressão de lançamento.",
+      "fala": "Hikari: Mesmo um MVP precisa proteger as pessoas!",
+      "meta": "Proteger credenciais e entradas antes do lançamento.",
+      "aprendizagem": {
+        "acao_pratica": "Se uma credencial vazar, revogue ou rotacione-a, avalie onde foi usada, corrija o armazenamento e revise os registros de acesso.",
+        "pergunta": "Uma chave de API apareceu em um repositório público. Qual deve ser a primeira resposta?",
+        "opcoes": [
+          {
+            "id": "rotacionar",
+            "texto": "Revogar ou rotacionar a chave, avaliar o alcance e corrigir a origem da exposição.",
+            "correta": true,
+            "feedback": "Boa decisão: remover a credencial utilizável reduz a exposição; depois, avalie o alcance e impeça novo vazamento."
+          },
+          {
+            "id": "apagar",
+            "texto": "Apagar o texto publicado e presumir que ninguém teve acesso.",
+            "correta": false,
+            "feedback": "Apagar o texto não invalida a chave nem desfaz cópias. Primeiro interrompa seu uso e investigue o alcance."
+          }
+        ]
+      },
+      "ia": {
+        "descricao": "Sombra começa com segredos e explora entradas, aumentando a pressão conforme as cicatrizes.",
+        "por_divida": 2,
+        "por_alerta": 0,
+        "maximo": 10
+      },
+      "ameacas": ["segredo_log", "entrada_maliciosa", "chave_vazada", "arquivo_suspeito", "conta_abusada"]
+    },
+    {
+      "id": "ecommerce_pico",
+      "nome": "Ato 2 — E-commerce sob Pico",
+      "contexto": "Uma loja virtual enfrenta muitos clientes enquanto atacantes abusam de contas e tráfego.",
+      "fala": "Hikari: Cada pedido representa alguém que confia em nós!",
+      "meta": "Conter abuso de contas e preservar a operação do checkout.",
+      "aprendizagem": {
+        "acao_pratica": "Combine limites de uso, monitoramento e testes de capacidade; ajuste as proteções para reduzir abuso sem bloquear clientes legítimos.",
+        "pergunta": "O tráfego cresce de forma suspeita durante uma promoção. O que ajuda a proteger o serviço sem ignorar clientes legítimos?",
+        "opcoes": [
+          {
+            "id": "mais_capacidade",
+            "texto": "Aumentar recursos sem limites e investigar somente depois do pico.",
+            "correta": false,
+            "feedback": "Mais capacidade pode ajudar, mas sem limites e monitoramento o abuso pode continuar consumindo recursos."
+          },
+          {
+            "id": "limites_monitorados",
+            "texto": "Aplicar limites proporcionais, monitorar o impacto e ajustar a capacidade testada.",
+            "correta": true,
+            "feedback": "Isso equilibra disponibilidade e controle: observe falsos bloqueios e ajuste limites com base em sinais."
+          }
+        ]
+      },
+      "ia": {
+        "descricao": "Sombra explora acesso e escala; dívida e alertas herdados ampliam seus ataques.",
+        "por_divida": 2,
+        "por_alerta": 1,
+        "maximo": 10
+      },
+      "ameacas": ["credenciais_reutilizadas", "pico_abusivo", "checkout_invadido", "bots_login", "sobrecarga_api"]
+    },
+    {
+      "id": "infra_critica",
+      "nome": "Ato 3 — Infraestrutura Crítica",
+      "contexto": "Uma operadora regulada depende de serviços conectados para atender comunidades.",
+      "fala": "Hikari: Segurança é cuidar de quem depende destes serviços!",
+      "meta": "Conter incidentes em cadeia e preservar a continuidade.",
+      "aprendizagem": {
+        "acao_pratica": "Em um incidente crítico, determine o escopo, contenha o componente afetado com segurança, mantenha uma alternativa de continuidade e coordene os responsáveis.",
+        "pergunta": "Uma conta de fornecedor pode ter sido comprometida em um serviço crítico. Qual resposta equilibra contenção e continuidade?",
+        "opcoes": [
+          {
+            "id": "conter_avaliar",
+            "texto": "Conter o acesso suspeito, verificar o alcance e coordenar a continuidade do serviço.",
+            "correta": true,
+            "feedback": "Correto: contenção proporcional, avaliação do escopo e continuidade coordenada reduzem propagação sem ignorar as pessoas afetadas."
+          },
+          {
+            "id": "esperar",
+            "texto": "Aguardar uma investigação completa antes de limitar o acesso.",
+            "correta": false,
+            "feedback": "A investigação importa, mas esperar sem mitigação pode prolongar o acesso suspeito. Contenha com cuidado e preserve evidências."
+          }
+        ]
+      },
+      "ia": {
+        "descricao": "Sombra encadeia acesso, operação e segredos, aproveitando a dívida e alertas herdados.",
+        "por_divida": 2,
+        "por_alerta": 1,
+        "maximo": 10
+      },
+      "ameacas": ["acesso_fornecedor", "movimento_lateral", "integracao_exposta", "operacao_suspeita", "ataque_cadeia"]
+    },
+    {
+      "id": "rede_confianca",
+      "nome": "Ato 4 — Rede de Confiança",
+      "contexto": "Serviços de várias empresas dependem de fornecedores e atualizações compartilhadas. Hikari descobre sinais de uma coordenação por trás dos incidentes.",
+      "fala": "Hikari: Confiança também precisa ser verificada em cada conexão!",
+      "meta": "Proteger dependências, integrações e a continuidade da rede.",
+      "aprendizagem": {
+        "acao_pratica": "Verifique a origem e a integridade de atualizações, limite permissões de integrações, faça implantação gradual e mantenha um plano de reversão.",
+        "pergunta": "Um fornecedor confiável publica uma atualização inesperada. O que reduz o risco antes de implantá-la em toda a rede?",
+        "opcoes": [
+          {
+            "id": "confiar",
+            "texto": "Instalar imediatamente porque o fornecedor já é conhecido.",
+            "correta": false,
+            "feedback": "Relacionamentos ajudam, mas não substituem verificação. Uma conta ou pacote confiável também pode ser comprometido."
+          },
+          {
+            "id": "verificar_gradual",
+            "texto": "Verificar origem e integridade, testar em etapas e preparar reversão.",
+            "correta": true,
+            "feedback": "Boa prática: verificação, implantação gradual e reversão limitam o impacto caso a atualização cause problemas."
+          }
+        ]
+      },
+      "ia": {
+        "descricao": "A Sombra explora dependências e conexões entre organizações.",
+        "por_divida": 2,
+        "por_alerta": 1,
+        "maximo": 10
+      },
+      "ameacas": ["pacote_suspeito", "credencial_parceira", "alerta_integracao", "servico_dependente", "onda_rede"]
+    },
+    {
+      "id": "nucleo_sombra",
+      "nome": "Ato 5 — Núcleo da Sombra",
+      "contexto": "No coração da rede, Nexo tenta converter decisões adiadas em uma falha que alcance todas as empresas.",
+      "fala": "Hikari: Não vamos proteger apenas um sistema, mas todas as pessoas que dependem deles!",
+      "meta": "Derrubar o escudo de Nexo com prevenção e neutralizá-lo antes que a integridade acabe.",
+      "aprendizagem": {
+        "acao_pratica": "Priorize prevenção desde o projeto, monitore efeitos persistentes e ensaie a recuperação; prevenção, detecção e resposta trabalham juntas.",
+        "pergunta": "Nexo reduz o dano recebido enquanto não há prevenção preparada. Qual estratégia melhor representa segurança desde o projeto?",
+        "opcoes": [
+          {
+            "id": "so_atacar",
+            "texto": "Concentrar recursos em ataques imediatos e deixar a prevenção para depois.",
+            "correta": false,
+            "feedback": "A resposta imediata tem valor, mas ignorar prevenção mantém a fraqueza e deixa a equipe exposta nos próximos turnos."
+          },
+          {
+            "id": "prevenir_monitorar",
+            "texto": "Preparar uma prevenção compatível e continuar monitorando as ameaças.",
+            "correta": true,
+            "feedback": "Isso demonstra defesa em camadas: prevenir reduz a exposição, enquanto monitoramento e resposta continuam necessários."
+          }
+        ]
+      },
+      "ia": {
+        "descricao": "Nexo mantém sua vitalidade entre turnos e usa um escudo contra equipes sem prevenção.",
+        "por_divida": 2,
+        "por_alerta": 1,
+        "maximo": 10
+      },
+      "chefe": {"nome": "Nexo, o Arquiteto do Vazio", "vida": 36, "escudo": 2},
+      "ameacas": ["nexo_rede", "nexo_infeccao", "nexo_armadilha", "nexo_pressao", "nexo_ruptura"]
+    }
   ]
 }

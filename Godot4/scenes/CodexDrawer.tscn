@@ -55,6 +55,49 @@ size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 
+[node name="TituloRevisao" type="Label" parent="Painel/Margem/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "PRATIQUE O CONCEITO"
+
+[node name="PerguntaRevisao" type="Label" parent="Painel/Margem/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 1, 1)
+autowrap_mode = 2
+text = "Escolha um conceito para revisar."
+
+[node name="RespostaRevisao" type="RichTextLabel" parent="Painel/Margem/Layout"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.67, 0.94, 0.83, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+fit_content = true
+text = ""
+
+[node name="AcoesRevisao" type="HBoxContainer" parent="Painel/Margem/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RevelarResposta" type="Button" parent="Painel/Margem/Layout/AcoesRevisao"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+layout_mode = 2
+text = "Revelar aplicação"
+
+[node name="ProximoConceito" type="Button" parent="Painel/Margem/Layout/AcoesRevisao"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+layout_mode = 2
+text = "Próximo conceito"
+
 [node name="FecharCodex" type="Button" parent="Painel/Margem/Layout" unique_id=1783812623]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)

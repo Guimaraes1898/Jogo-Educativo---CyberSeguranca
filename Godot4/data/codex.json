@@ -1,15 +1,75 @@
 {
   "versao": 1,
   "entradas": [
-    {"id":"shift_left","titulo":"Shift-Left","texto":"Planejar segurança cedo reduz o custo de reagir mais tarde."},
-    {"id":"segredos","titulo":"Segredos","texto":"Credenciais precisam de armazenamento, controle de acesso e rotação."},
-    {"id":"validacao","titulo":"Validação de entradas","texto":"Verificar dados recebidos reduz riscos de comportamento inesperado."},
-    {"id":"identidade","titulo":"Identidade e autenticação","texto":"Verificações adicionais dificultam o abuso de contas."},
-    {"id":"telemetria","titulo":"Telemetria","texto":"Sinais observáveis apoiam investigação e resposta informadas."},
-    {"id":"resposta","titulo":"Resposta e continuidade","texto":"Conter, recuperar e coordenar a equipe limita o impacto."},
-    {"id":"resiliencia","titulo":"Resiliência","texto":"Planejamento de capacidade e limites ajuda a manter serviços disponíveis."},
-    {"id":"divida","titulo":"Dívida de segurança","texto":"Riscos adiados se acumulam e podem tornar incidentes mais caros."},
-    {"id":"alertas","titulo":"Alertas ignorados","texto":"Sinais não investigados podem ocultar incidentes em andamento."},
-    {"id":"tradeoff","titulo":"Trade-offs de crise","texto":"Conter rapidamente pode afetar disponibilidade; adiar prolonga exposição."}
+    {
+      "id": "shift_left",
+      "titulo": "Shift-Left",
+      "texto": "Planejar segurança cedo reduz o custo de reagir mais tarde.",
+      "pergunta": "Quando é melhor considerar um controle de segurança: antes de construir ou só após um incidente?",
+      "resposta": "Considere-o desde o desenho e valide-o durante o desenvolvimento. Isso não elimina a necessidade de monitorar e responder a incidentes."
+    },
+    {
+      "id": "segredos",
+      "titulo": "Segredos",
+      "texto": "Credenciais precisam de armazenamento, controle de acesso e rotação.",
+      "pergunta": "O que fazer quando uma credencial pode ter sido exposta?",
+      "resposta": "Revogue ou rotacione-a, avalie o alcance, monitore o uso e corrija o local que permitiu a exposição."
+    },
+    {
+      "id": "validacao",
+      "titulo": "Validação de entradas",
+      "texto": "Verificar dados recebidos reduz riscos de comportamento inesperado.",
+      "pergunta": "Dados recebidos de outra pessoa ou sistema devem ser considerados confiáveis por padrão?",
+      "resposta": "Não. Valide formato, limites e regras de negócio no ponto de entrada; filtros adicionais podem complementar, mas não substituem a validação."
+    },
+    {
+      "id": "identidade",
+      "titulo": "Identidade e autenticação",
+      "texto": "Verificações adicionais dificultam o abuso de contas.",
+      "pergunta": "Uma senha forte, sozinha, resolve todos os riscos de uma conta?",
+      "resposta": "Não. Use autenticação apropriada ao risco, proteja processos de recuperação e monitore sinais de abuso."
+    },
+    {
+      "id": "telemetria",
+      "titulo": "Telemetria",
+      "texto": "Sinais observáveis apoiam investigação e resposta informadas.",
+      "pergunta": "Por que registrar e revisar alertas durante um incidente?",
+      "resposta": "Os registros ajudam a compreender o alcance e a sequência dos eventos. Proteja-os, limite o acesso e defina retenção adequada."
+    },
+    {
+      "id": "resposta",
+      "titulo": "Resposta e continuidade",
+      "texto": "Conter, recuperar e coordenar a equipe limita o impacto.",
+      "pergunta": "Uma contenção técnica basta para concluir a resposta a um incidente?",
+      "resposta": "Não. Coordene responsáveis, comunique impactos, preserve evidências e valide a recuperação antes de retomar operações."
+    },
+    {
+      "id": "resiliencia",
+      "titulo": "Resiliência",
+      "texto": "Planejamento de capacidade e limites ajuda a manter serviços disponíveis.",
+      "pergunta": "O que ajuda um serviço a suportar picos sem aceitar tráfego ilimitado?",
+      "resposta": "Teste a capacidade, defina limites proporcionais e monitore efeitos sobre clientes legítimos e dependências."
+    },
+    {
+      "id": "divida",
+      "titulo": "Dívida de segurança",
+      "texto": "Riscos adiados se acumulam e podem tornar incidentes mais caros.",
+      "pergunta": "Uma correção temporária foi adiada. O que evita que ela vire risco esquecido?",
+      "resposta": "Registre o risco, atribua responsável, defina prazo e mitigação temporária, e acompanhe até a correção."
+    },
+    {
+      "id": "alertas",
+      "titulo": "Alertas ignorados",
+      "texto": "Sinais não investigados podem ocultar incidentes em andamento.",
+      "pergunta": "Como lidar com alertas repetidos sem ignorar sinais importantes?",
+      "resposta": "Priorize por contexto e impacto, investigue padrões, ajuste regras com cuidado e registre a justificativa."
+    },
+    {
+      "id": "tradeoff",
+      "titulo": "Trade-offs de crise",
+      "texto": "Conter rapidamente pode afetar disponibilidade; adiar prolonga exposição.",
+      "pergunta": "Existe uma resposta de crise que seja sempre a melhor em qualquer contexto?",
+      "resposta": "Não. Compare alcance, exposição, disponibilidade e pessoas afetadas; registre a decisão, a mitigação e quando reavaliá-la."
+    }
   ]
 }

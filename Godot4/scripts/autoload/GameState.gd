@@ -103,6 +103,9 @@ func carregar_dados() -> Error:
 			return _falhar("Entrada do Codex inválida ou duplicada.")
 		if not item.has("titulo") or not _texto(item["titulo"]) or not item.has("texto") or not _texto(item["texto"]):
 			return _falhar("Entrada do Codex incompleta: " + item["id"])
+		if not item.has("pergunta") or not _texto(item["pergunta"]) \
+				or not item.has("resposta") or not _texto(item["resposta"]):
+			return _falhar("Revisão educativa incompleta no Codex: " + item["id"])
 		codex[item["id"]] = item.duplicate(true)
 
 	var cartas: Dictionary = {}
@@ -216,6 +219,8 @@ func carregar_dados() -> Error:
 				return _falhar("ID de opção de crise inválido ou duplicado.")
 			if not opcao.has("texto") or not _texto(opcao["texto"]):
 				return _falhar("Texto de opção de crise inválido.")
+			if not opcao.has("aprendizado") or not _texto(opcao["aprendizado"]):
+				return _falhar("Explicação educativa ausente na opção de crise.")
 			if not opcao.has("efeitos") or not opcao["efeitos"] is Dictionary or opcao["efeitos"].is_empty():
 				return _falhar("Efeitos de crise inválidos.")
 			for metrica in opcao["efeitos"]:
@@ -279,6 +284,30 @@ func carregar_dados() -> Error:
 		for campo in ["id", "nome", "contexto", "fala", "meta"]:
 			if not item.has(campo) or not _texto(item[campo]):
 				return _falhar("Campo de ato inválido: " + campo)
+		if not item.has("aprendizagem") or not item["aprendizagem"] is Dictionary:
+			return _falhar("Conteúdo de aprendizagem ausente no ato: " + item["id"])
+		var aprendizagem: Dictionary = item["aprendizagem"]
+		for campo in ["acao_pratica", "pergunta"]:
+			if not aprendizagem.has(campo) or not _texto(aprendizagem[campo]):
+				return _falhar("Campo educativo inválido no ato %s: %s" % [item["id"], campo])
+		if not aprendizagem.has("opcoes") or not aprendizagem["opcoes"] is Array \
+				or aprendizagem["opcoes"].size() != 2:
+			return _falhar("Cada ato deve apresentar duas opções de reflexão.")
+		var ids_reflexao: Array[String] = []
+		var respostas_corretas := 0
+		for opcao in aprendizagem["opcoes"]:
+			if not opcao is Dictionary:
+				return _falhar("Opção de reflexão inválida no ato: " + item["id"])
+			for campo in ["id", "texto", "feedback"]:
+				if not opcao.has(campo) or not _texto(opcao[campo]):
+					return _falhar("Campo inválido na reflexão do ato %s: %s" % [item["id"], campo])
+			if opcao["id"] in ids_reflexao or not opcao.has("correta") or not opcao["correta"] is bool:
+				return _falhar("Opção de reflexão duplicada ou sem resposta válida.")
+			ids_reflexao.append(opcao["id"])
+			if opcao["correta"]:
+				respostas_corretas += 1
+		if respostas_corretas != 1:
+			return _falhar("Cada reflexão deve ter exatamente uma resposta recomendada.")
 		if item["id"] in ids_atos or not item.has("ameacas") or not item["ameacas"] is Array or item["ameacas"].is_empty():
 			return _falhar("Ato duplicado ou sem ameaças: " + item["id"])
 		if not item.has("ia") or not item["ia"] is Dictionary:
@@ -494,7 +523,9 @@ func _veredito_carta(duelo: Dictionary, antes: Dictionary, carta: Dictionary) ->
 	if bool(carta.get("limpa_virus", false)):
 		summary = "A investigação limpou infecções ativas antes de causarem novo dano."
 		tip = "Use prevenção Shift-Left compatível para interceptar a infecção antes que se instale."
-	return _criar_veredito(duelo, antes, "carta", carta["nome"], rating, summary, tip)
+	var veredito := _criar_veredito(duelo, antes, "carta", carta["nome"], rating, summary, tip)
+	veredito["aplicacao_real"] = carta["real_world"]
+	return veredito
 
 
 func _veredito_ataque(duelo: Dictionary, antes: Dictionary, evento: Dictionary) -> Dictionary:
@@ -559,11 +590,13 @@ func _veredito_ataque(duelo: Dictionary, antes: Dictionary, evento: Dictionary) 
 				tip = "O combo %s + %s pode reduzir mais dano neste alvo." % [
 					_cartas[combo["prevencao"]]["nome"], _cartas[combo["defesa"]]["nome"]]
 				break
-	return _criar_veredito(duelo, antes, "ataque", evento["nome"], rating, summary, tip)
+	var veredito := _criar_veredito(duelo, antes, "ataque", evento["nome"], rating, summary, tip)
+	veredito["aplicacao_real"] = str(evento.get("por_que_importa", ""))
+	return veredito
 
 
 func _veredito_crise(duelo: Dictionary, antes: Dictionary, crise: Dictionary,
-		efeitos: Dictionary) -> Dictionary:
+		efeitos: Dictionary, aplicacao_real: String) -> Dictionary:
 	var rating := "PRAGMATICA"
 	var summary := "A decisão distribuiu os impactos da crise entre as métricas."
 	if int(efeitos.get("integridade", 0)) < 0 or int(efeitos.get("divida", 0)) > 0:
@@ -573,7 +606,9 @@ func _veredito_crise(duelo: Dictionary, antes: Dictionary, crise: Dictionary,
 		rating = "CUSTOSA"
 		summary = "A contenção reduziu a exposição, mas afetou a disponibilidade."
 	var tip := "Compare a perda de disponibilidade com o risco de exposição e dívida da alternativa."
-	return _criar_veredito(duelo, antes, "crise", crise["titulo"], rating, summary, tip)
+	var veredito := _criar_veredito(duelo, antes, "crise", crise["titulo"], rating, summary, tip)
+	veredito["aplicacao_real"] = aplicacao_real
+	return veredito
 
 
 func _preparacao_intercepta(duelo: Dictionary, tipo_acao: String, alvo: String) -> bool:
@@ -897,6 +932,7 @@ func _resolver_ataque(neutralizada: bool) -> Error:
 		_desbloquear("alertas")
 	var evento := {
 		"ameaca": ameaca["id"], "nome": ameaca["nome"], "alvo": ameaca["alvo"],
+		"por_que_importa": ameaca["por_que_importa"],
 		"dano_bruto": 0 if neutralizada else dano_bruto,
 		"reducao": 0 if neutralizada else mini(dano_bruto, reducao),
 		"dano": dano, "combos": combos, "crise": null, "acoes_inimigas": acoes,
@@ -976,9 +1012,10 @@ func resolver_crise(id_opcao: String) -> Error:
 	efeitos["energia"] = int(duelo["pontos"]) - int(antes["energia"])
 	evento["crise"] = {
 		"titulo": crise["titulo"], "escolha": escolhida["id"],
-		"texto": escolhida["texto"], "efeitos": efeitos
+		"texto": escolhida["texto"], "aprendizado": escolhida["aprendizado"],
+		"efeitos": efeitos
 	}
-	var verdict := _veredito_crise(duelo, antes, crise, efeitos)
+	var verdict := _veredito_crise(duelo, antes, crise, efeitos, escolhida["aprendizado"])
 	verdict["turno"] = turno
 	if not evento.has("vereditos"):
 		evento["vereditos"] = []
@@ -1054,6 +1091,39 @@ func reabrir_post_mortem(indice: int) -> Error:
 	return OK
 
 
+func _criar_aprendizado(resumo: Dictionary, falhas: Array) -> Dictionary:
+	var acerto := ""
+	var ponto_atencao := ""
+	var maior_risco := 0
+	for evento in resumo["historico"]:
+		for veredito in evento.get("vereditos", []):
+			if acerto.is_empty() and veredito["rating"] == "OTIMA":
+				acerto = veredito["summary"]
+			var risco := 2 if veredito["rating"] == "ARRISCADA" else (
+				1 if veredito["rating"] == "CUSTOSA" else 0)
+			if risco > maior_risco:
+				maior_risco = risco
+				ponto_atencao = "%s %s" % [veredito["summary"], veredito["tip"]]
+		if acerto.is_empty() and int(evento["dano"]) == 0:
+			acerto = "%s não causou dano imediato; confira se ficaram efeitos ativos." % evento["nome"]
+	if acerto.is_empty():
+		acerto = "Você concluiu a missão e está usando o registro para revisar decisões; isso cria uma base para melhorar."
+	if ponto_atencao.is_empty():
+		if not falhas.is_empty():
+			var principal: Dictionary = falhas[0]
+			ponto_atencao = "Maior dano registrado: %s (%d). Releia a ameaça e verifique qual controle poderia reduzir sua exposição." % [
+				str(principal["origem"]).capitalize(), int(principal["dano"])]
+		else:
+			ponto_atencao = "Não houve dano registrado. Continue monitorando efeitos persistentes e valide a recuperação."
+	var ato := _ato_por_id(resumo["ato_id"])
+	var plano: Dictionary = ato["aprendizagem"]
+	return {
+		"acerto": acerto, "ponto_atencao": ponto_atencao,
+		"acao_pratica": plano["acao_pratica"], "pergunta": plano["pergunta"],
+		"opcoes": plano["opcoes"].duplicate(true)
+	}
+
+
 func _criar_post_mortem(resumo: Dictionary) -> Dictionary:
 	var danos: Dictionary = {}
 	var decisoes: Array = []
@@ -1080,6 +1150,7 @@ func _criar_post_mortem(resumo: Dictionary) -> Dictionary:
 		"decisoes": decisoes, "divida": resumo["divida_ao_final"],
 		"alertas": resumo["alertas_ao_final"], "reputacao": resumo["reputacao_ao_final"],
 		"meta": _ato_por_id(resumo["ato_id"])["meta"],
+		"aprendizado": _criar_aprendizado(resumo, falhas),
 		"tem_proximo_ato": _estado["duelo"] == null and _estado["duelos"].size() < _atos.size(),
 		"final_campanha": _final_campanha() if _estado["duelos"].size() == _atos.size() else {}
 	}
@@ -1175,6 +1246,8 @@ func _validar_duelo(duelo: Variant, arquivado: bool) -> bool:
 				return false
 		if not _texto(evento["ameaca"]) or not _texto(evento["nome"]) or not _texto(evento["alvo"]):
 			return false
+		if evento.has("por_que_importa") and not _texto(evento["por_que_importa"]):
+			return false
 		if not _inteiro(evento["dano"], 0, 100) or not _inteiro(evento["dano_bruto"], 0, 110) \
 				or not _inteiro(evento["reducao"], 0, 110) or not evento["combos"] is Array:
 			return false
@@ -1236,6 +1309,8 @@ func _validar_veredito(verdict: Variant) -> bool:
 		return false
 	if not _texto(verdict["origem"]) or not _texto(verdict["summary"]) or not _texto(verdict["tip"]):
 		return false
+	if verdict.has("aplicacao_real") and not _texto(verdict["aplicacao_real"]):
+		return false
 	if not verdict["deltas"] is Dictionary:
 		return false
 	for chave in ["integridade", "energia", "divida"]:
@@ -1250,6 +1325,8 @@ func _validar_crise_registrada(crise: Variant) -> bool:
 	for chave in ["titulo", "escolha", "texto"]:
 		if not crise.has(chave) or not _texto(crise[chave]):
 			return false
+	if crise.has("aprendizado") and not _texto(crise["aprendizado"]):
+		return false
 	if not crise.has("efeitos") or not crise["efeitos"] is Dictionary:
 		return false
 	for metrica in crise["efeitos"]:
